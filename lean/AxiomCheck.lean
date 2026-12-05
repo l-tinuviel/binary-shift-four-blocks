@@ -1,6 +1,6 @@
 import BinaryFourBlocks
 
--- SieveAndMargins.lean (12 theorems)
+-- SieveAndMargins.lean (13 theorems)
 #print axioms BinaryFourBlocks.chen_pointwise_nonneg
 #print axioms BinaryFourBlocks.baker_freiberg_five_block_score
 #print axioms BinaryFourBlocks.baker_freiberg_five_block_margin
@@ -12,6 +12,7 @@ import BinaryFourBlocks
 #print axioms BinaryFourBlocks.five_block_chebyshev_union
 #print axioms BinaryFourBlocks.four_block_bv_modulus_budget
 #print axioms BinaryFourBlocks.polymath_geh_threshold_cert
+#print axioms BinaryFourBlocks.paperG_geh_threshold_cert
 #print axioms BinaryFourBlocks.eh_three_block_subdivision
 
 -- BinaryGeometry.lean (20 theorems)
@@ -36,7 +37,7 @@ import BinaryFourBlocks
 #print axioms BinaryFourBlocks.five_block_3m_sharpness_pigeonhole
 #print axioms BinaryFourBlocks.dyadic_three_cut_pigeonhole
 
--- KernelAndRough.lean (12 theorems)
+-- KernelAndRough.lean (15 theorems)
 #print axioms BinaryFourBlocks.doubling_quadratic_factor
 #print axioms BinaryFourBlocks.doubling_lower_bound_quantitative
 #print axioms BinaryFourBlocks.ambient_hoffman_one_third
@@ -49,3 +50,6 @@ import BinaryFourBlocks
 #print axioms BinaryFourBlocks.rough_u4_packing_beats_primes_cert
 #print axioms BinaryFourBlocks.mod3_coprime_nondiv_opposite_residue
 #print axioms BinaryFourBlocks.mod3_rayleigh_obstruction_cert
+#print axioms BinaryFourBlocks.dk3_even_diff_div_by_three
+#print axioms BinaryFourBlocks.dk3_mod5_coset_complete
+#print axioms BinaryFourBlocks.dk3_k4_and_filtered_hoffman_cert

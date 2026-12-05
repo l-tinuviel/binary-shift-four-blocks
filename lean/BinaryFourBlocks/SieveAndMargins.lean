@@ -158,6 +158,20 @@ theorem polymath_geh_threshold_cert :
     2 * den * 1000000000 < num * 999999972 ∧ 999999972 < 1000000000 := by
   decide
 
+/-- Exact rational verification of the sharpened Paper G (Zenodo 10.5281/zenodo.24868462)
+    10-polytope degree-8 GEH threshold for admissible triples:
+    with `R_G = 6139260413040643310121552565238682866710137909190047989 / 3065125635896524595974997227627740012418629093959510000`,
+    `θ = 0.998533 < 1` satisfies `θ > 2 / R_G`, widening Polymath8b's margin `1 - θ` by `> 50851x`. -/
+theorem paperG_geh_threshold_cert :
+    let p8bDen := 4966595189139280
+    let p8bNum := 2 * p8bDen + 286648173
+    let gNum := 6139260413040643310121552565238682866710137909190047989
+    let gDen := 3065125635896524595974997227627740012418629093959510000
+    2 * gDen * 1000000 < gNum * 998533 ∧
+    998533 < 1000000 ∧
+    50851 * (p8bNum - 2 * p8bDen) * gNum < (gNum - 2 * gDen) * p8bNum := by
+  decide
+
 /-- Ordinary `EH[θ]` (`θ > 2/3`) three-block subdivision arithmetic:
     whenever `C = p / q < 3` (`p < 3 * q`, `0 < q`), choosing `a = q` subblocks per block
     gives `M = p + 1 ≤ 3 * q` total subblocks, forcing `a + 1` occupied subblocks

@@ -137,7 +137,7 @@ def verify_suite_1():
     assert total_hi * 100000 < 398335 * SCALE  # < 3.98335 < 3.99!
 
     print(
-        f"[PASS 1/8] Theorem 1.1 Exact 10,000-panel directed-integer rational quadrature: "
+        f"[PASS 1/9] Theorem 1.1 Exact 10,000-panel directed-integer rational quadrature: "
         f"Omega_1 < {om1_hi/SCALE:.6f}, Omega_2 > {om2_lo/SCALE:.6f}, Omega_3 < {om3_hi/SCALE:.6f} => total < {total_hi/SCALE:.6f} < 3.98335 < 3.99"
     )
 
@@ -176,7 +176,7 @@ def verify_suite_2():
         assert F(5 * mu5, (mu5 - m) ** 2) < 1
 
     print(
-        f"[PASS 2/8] Exact rational margins: 4-block = +50/399 ({float(margin_4):.6f}), "
+        f"[PASS 2/9] Exact rational margins: 4-block = +50/399 ({float(margin_4):.6f}), "
         f"5-block = +1/8, GEH 2/R = {float(2/R):.12f} < 0.999999972"
     )
 
@@ -233,7 +233,7 @@ def verify_suite_3():
     assert hits == 6 and 49 - hits == 43
 
     print(
-        f"[PASS 3/8] Theorems 1.3-1.4 Triangle classification (k=2..7, clique# = 3), "
+        f"[PASS 3/9] Theorems 1.3-1.4 Triangle classification (k=2..7, clique# = 3), "
         f"anchors T..4T-2, triple d=3*2^(k-1), +43 hits (u={u:,})"
     )
 
@@ -288,7 +288,7 @@ def verify_suite_4():
                             )
                             assert found, f"Counterexample at m={m}: {blocks}"
 
-    print("[PASS 4/8] Theorem 1.2(a) Sharp 2m extremal graph verified exhaustively (m=1, 2) and count-checked (m=3)")
+    print("[PASS 4/9] Theorem 1.2(a) Sharp 2m extremal graph verified exhaustively (m=1, 2) and count-checked (m=3)")
 
 
 # =====================================================================
@@ -335,7 +335,7 @@ def verify_suite_5():
         results.append((exp, *row))
 
     summary = ", ".join(f"2^{e}:0/{L-1} fails,mid={mp},d={td},2d={t2d}" for e, L, k, fc, mp, dt, td, t2d in results)
-    print(f"[PASS 5/8] Cut-graph & midpoint laboratory ({summary})")
+    print(f"[PASS 5/9] Cut-graph & midpoint laboratory ({summary})")
 
 
 # =====================================================================
@@ -378,7 +378,7 @@ def verify_suite_6():
                 break
         assert good_a is not None
 
-    print(f"[PASS 6/8] Theorem 1.3(a) Reduced-residue 4-block admissibility verified (m=2, Q=210, H={H}, dist <= {H+1})")
+    print(f"[PASS 6/9] Theorem 1.3(a) Reduced-residue 4-block admissibility verified (m=2, Q=210, H={H}, dist <= {H+1})")
 
 
 # =====================================================================
@@ -461,7 +461,7 @@ def verify_suite_7():
             assert eval_u((2.0 * a) % 1.0, L) + 1e-12 >= 2.0 * (eval_u(a, L) ** 2) - 1.0
 
     print(
-        f"[PASS 7/8] Theorem 1.5(a)-(c) Exact s_210 = 175/72 > 455/192, Platt-Trudgian s_full > {float(s_full_lo):.5f} "
+        f"[PASS 7/9] Theorem 1.5(a)-(c) Exact s_210 = 175/72 > 455/192, Platt-Trudgian s_full > {float(s_full_lo):.5f} "
         f"(same-block thr > 1.457), numerical checks s_full_trunc ~ {s_full_num:.4f} & u(1/(3*2^k)) ~ -0.5"
     )
 
@@ -595,8 +595,133 @@ def verify_suite_8():
     assert -0.59440 < ray < -0.59438, f"mod-3 Rayleigh mismatch: ray={ray}"
 
     print(
-        f"[PASS 8/8] Theorem 1.5(d) Certified R_4 clique covers ({', '.join(cert_summary)}) "
+        f"[PASS 8/9] Theorem 1.5(d) Certified R_4 clique covers ({', '.join(cert_summary)}) "
         f"& R_5 exact mod-3 counts q_X = {e_non3}/{e_tot} ({q_X:.5f}), Rayleigh ~ {ray:.5f}"
+    )
+
+
+# =====================================================================
+# Suite 9: Paper G GEH[0.998533] threshold & D_k^(3) filtered spectral breakthrough
+# =====================================================================
+
+def verify_suite_9():
+    from fractions import Fraction
+    import random
+
+    # 1. Exact rational Paper G GEH[0.998533] certificate & 50,851.9x margin gain over Polymath8b (2014)
+    p8b_R = Fraction(2) + Fraction(286648173, 4966595189139280)
+    g_R = Fraction(
+        6139260413040643310121552565238682866710137909190047989,
+        3065125635896524595974997227627740012418629093959510000,
+    )
+    th_p8b = Fraction(2) / p8b_R
+    th_g = Fraction(2) / g_R
+    assert th_g < Fraction(998533, 1000000)
+    gain = (Fraction(1) - th_g) / (Fraction(1) - th_p8b)
+    assert gain > Fraction(50851)
+
+    # 2. Exact mod-3 filtering (q_X === 0) and mod-5 K_4 quotient on D_k^(3)
+    #    For d = 2^f - 2^e with f === e (mod 2): 3 | d always, and when f - e === 2 (mod 4),
+    #    d mod 5 ranges bijectively over {1, 2, 3, 4} as e varies mod 4 -> K_4 quotient (lam_min = -1/3).
+    mod5_hits = {(pow(2, e + 2) - pow(2, e)) % 5 for e in range(4)}
+    assert mod5_hits == {1, 2, 3, 4}
+
+    # 3. Pure-stdlib normalized power iteration on G_{D_k}[R_5] vs G_{D_k^(3)}[R_5] at X = 2^16
+    #    (and exact edge/degree-share verification at X = 2^20!)
+    def pure_spectral_u5(exp_X: int, do_power_iter: bool):
+        X = 1 << exp_X
+        L = exp_X // 2
+        k = L // 2
+        D_all = sorted({(1 << f) - (1 << e) for e in range(1, k + 1) for f in range(k + 1, L + 1)})
+        D_3 = [d for d in D_all if d % 3 == 0]
+        assert all(d % 3 == 0 for d in D_3)
+
+        N2 = 2 * X
+        spf = [0] * N2
+        for p in range(2, math.isqrt(N2) + 1):
+            if spf[p] == 0:
+                for m in range(p * p, N2, p):
+                    if spf[m] == 0:
+                        spf[m] = p
+
+        pos = [-1] * X
+        is_p = []
+        V = 0
+        for off in range(X):
+            sp = spf[X + off]
+            if sp == 0:
+                pos[off] = V
+                is_p.append(1)
+                V += 1
+            elif sp * sp * sp * sp * sp > X:
+                pos[off] = V
+                is_p.append(0)
+                V += 1
+
+        out = {}
+        for name, D_set in (("D_all", D_all), ("D3", D_3)):
+            degs = [0] * V
+            edges_u = []
+            edges_v = []
+            e_tot = 0
+            for d in D_set:
+                for off in range(X - d):
+                    u_i = pos[off]
+                    if u_i >= 0:
+                        v_i = pos[off + d]
+                        if v_i >= 0:
+                            degs[u_i] += 1
+                            degs[v_i] += 1
+                            e_tot += 1
+                            if do_power_iter:
+                                edges_u.append(u_i)
+                                edges_v.append(v_i)
+            tot_deg = sum(degs)
+            p_deg = sum(degs[i] for i in range(V) if is_p[i]) / tot_deg
+            lam = None
+            hoff = None
+            if do_power_iter:
+                inv_sd = [1.0 / math.sqrt(d) if d > 0 else 0.0 for d in degs]
+                rng = random.Random(11)
+                x = [rng.gauss(0.0, 1.0) if degs[i] > 0 else 0.0 for i in range(V)]
+                nrm = math.sqrt(sum(v * v for v in x))
+                x = [v / nrm for v in x]
+                for _ in range(55):
+                    sx = [x[i] * inv_sd[i] for i in range(V)]
+                    y = [0.0] * V
+                    for u_i, v_i in zip(edges_u, edges_v):
+                        y[u_i] += sx[v_i]
+                        y[v_i] += sx[u_i]
+                    z = [x[i] - y[i] * inv_sd[i] if degs[i] > 0 else 0.0 for i in range(V)]
+                    nrm = math.sqrt(sum(v * v for v in z))
+                    x = [v / nrm for v in z]
+                sx = [x[i] * inv_sd[i] for i in range(V)]
+                y = [0.0] * V
+                for u_i, v_i in zip(edges_u, edges_v):
+                    y[u_i] += sx[v_i]
+                    y[v_i] += sx[u_i]
+                lam = sum(x[i] * y[i] * inv_sd[i] for i in range(V))
+                hoff = (-lam) / (1.0 - lam)
+            out[name] = (V, e_tot, p_deg, lam, hoff)
+        return out
+
+    res16 = pure_spectral_u5(16, do_power_iter=True)
+    _, e16_all, p16_all, lam16_all, h16_all = res16["D_all"]
+    _, e16_d3, p16_d3, lam16_d3, h16_d3 = res16["D3"]
+    # At X = 2^16, u = 5: D_all fails (Hoffman > P_deg), whereas D^(3) beats primes (Hoffman < P_deg)!
+    assert h16_all > p16_all and h16_d3 < p16_d3
+    assert -0.650 < lam16_all < -0.640 and -0.580 < lam16_d3 < -0.568
+
+    res20 = pure_spectral_u5(20, do_power_iter=False)
+    V20, e20_all, p20_all, _, _ = res20["D_all"]
+    _, e20_d3, p20_d3, _, _ = res20["D3"]
+    assert V20 == 201126 and e20_all == 2249585 and e20_d3 == 1534283
+    assert 0.3658 < p20_d3 < 0.3660
+
+    print(
+        f"[PASS 9/9] Paper G GEH[{float(th_g):.6f}] (<0.998533, {float(gain):.1f}x) & D_k^(3) spectral breakthrough: "
+        f"2^16 u=5 D_all UB={h16_all:.4f}>P={p16_all:.4f} vs D^(3) UB={h16_d3:.4f}<P={p16_d3:.4f}; "
+        f"2^20 u=5 exact |E(D^(3))|={e20_d3:,}, P_deg={p20_d3:.4f}"
     )
 
 
@@ -609,7 +734,8 @@ def main():
     verify_suite_6()
     verify_suite_7()
     verify_suite_8()
-    print("\nALL 8 VERIFICATION SUITES PASSED WITH ZERO MISMATCHES.")
+    verify_suite_9()
+    print("\nALL 9 VERIFICATION SUITES PASSED WITH ZERO MISMATCHES.")
 
 
 if __name__ == "__main__":

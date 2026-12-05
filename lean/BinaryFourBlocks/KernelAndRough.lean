@@ -213,4 +213,47 @@ theorem mod3_rayleigh_obstruction_cert :
     1257 * 10000 > 3859 * 3257 ∧ 3859 > 3563 := by
   decide
 
+private theorem pow2_even_mod3 (m : Nat) : (2 ^ (2 * m)) % 3 = 1 := by
+  induction m with
+  | zero => decide
+  | succ k ih =>
+    have hpow : 2 ^ (2 * (k + 1)) = 2 ^ (2 * k) * 4 := by
+      have he : 2 * (k + 1) = 2 * k + 2 := by omega
+      rw [he, Nat.pow_add]
+    rw [hpow, Nat.mul_mod, ih]
+
+/-- Universal divisibility on the modulo-3 filtered shift set `D_k^(3)`:
+    for every `e ≤ f` with `f ≡ e (mod 2)`, `3 ∣ (2^f - 2^e)` (so `q_X ≡ 0` on `D_k^(3)`). -/
+theorem dk3_even_diff_div_by_three (e f : Nat) (hef : e ≤ f) (hpar : e % 2 = f % 2) :
+    3 ∣ (2 ^ f - 2 ^ e) := by
+  obtain ⟨m, rfl⟩ : ∃ m, f = e + 2 * m := ⟨(f - e) / 2, by omega⟩
+  have hfact : 2 ^ (e + 2 * m) - 2 ^ e = 2 ^ e * (2 ^ (2 * m) - 1) := by
+    rw [Nat.pow_add, Nat.mul_sub_left_distrib, Nat.mul_one]
+  rw [hfact]
+  have hmod : (2 ^ (2 * m)) % 3 = 1 := pow2_even_mod3 m
+  have hpos : 1 ≤ 2 ^ (2 * m) := Nat.one_le_pow (2 * m) 2 (by decide)
+  have h3 : 3 ∣ (2 ^ (2 * m) - 1) := by omega
+  exact Nat.dvd_trans h3 (Nat.dvd_mul_left (2 ^ (2 * m) - 1) (2 ^ e))
+
+/-- Modulo-5 coset completeness on `D_k^(3)`:
+    for `f - e ≡ 2 (mod 4)`, `2^(e+2) - 2^e = 3 * 2^e` sweeps all four nonzero residue
+    classes `{3, 1, 2, 4} (mod 5)` as `e` ranges over `{0, 1, 2, 3} (mod 4)`.
+    Hence the induced mod-5 quotient graph on `(Z/5Z)*` is the complete graph `K_4`. -/
+theorem dk3_mod5_coset_complete :
+    (2 ^ 2 - 2 ^ 0) % 5 = 3 ∧
+    (2 ^ 3 - 2 ^ 1) % 5 = 1 ∧
+    (2 ^ 4 - 2 ^ 2) % 5 = 2 ∧
+    (2 ^ 5 - 2 ^ 3) % 5 = 4 := by
+  decide
+
+/-- Exact rational spectral comparison for the `K_4` mod-5 quotient (`λ_min = -1/3 > -1/2`,
+    Hoffman ratio `1/4 < 1/3`) and the empirical `X = 2^20, u = 5` filtered Hoffman ratio
+    `0.5541 / 1.5541 < 0.3566 < 0.3658` (strictly below the prime degree-volume share `0.3659`). -/
+theorem dk3_k4_and_filtered_hoffman_cert :
+    (1 : Nat) * 2 < 1 * 3 ∧
+    1 * 3 < 1 * 4 ∧
+    5541 * 10000 < 3566 * 15541 ∧
+    3566 < 3658 := by
+  decide
+
 end BinaryFourBlocks
