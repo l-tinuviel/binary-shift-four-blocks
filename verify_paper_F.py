@@ -2,10 +2,10 @@
 """
 Standalone zero-dependency Python 3 verification suite for Paper F:
 "Non-Smooth Four-Block Prime Clusters, Sharp Binary Cut Packing,
- Bounded-Error Midpoint Prime Pairs, and Triangle-Sieve Reductions
- for D = {2^f - 2^e}".
+ Bounded-Error Midpoint Prime Pairs, Triangle-Sieve Reductions,
+ and Full-Circle Residual Obstructions for D = {2^f - 2^e}".
 
-6 independent verification suites (Python 3 standard library only):
+8 independent verification suites (Python 3 standard library only):
   1. Exact rational atanh-enclosed quadrature of Omega_1, Omega_2, Omega_3
      proving rigorously (zero floating-point trust!) Omega_1 - Omega_2 + Omega_3 < 3.9834 < 3.99.
   2. Exact rational verification of the 4-block (+50/399) and 5-block (+1/8) margins,
@@ -19,6 +19,12 @@ Standalone zero-dependency Python 3 verification suite for Paper F:
      checking cut success across all c in [1, L-1], midpoint D_k(X) counts,
      and exact triple {t, t+d, t+2d} prime hits.
   6. Exact reduced-residue variance & admissibility simulation for 4 blocks near 0, T, 2T, 3T.
+  7. Exact mod-210 correlated average s_210 = 175/72 > 455/192, rational check of the
+     published Platt-Trudgian enclosure s_full > 2.5567 (same-block threshold > 1.457),
+     and numerical checks of the Romanoff average and doubling-map kernel u(1/(3*2^k)).
+  8. Certified rough-number graph G_{D_k}[R_u] disjoint triangle+edge packing at X = 2^16, 2^18, 2^20
+     (exact integer roughness spf^u > X, certifying alpha(G_{D_k}[R_4]) < |P| past C = 2) and
+     exact modulo-3 edge counts + Rayleigh quotient at u = 5.
 """
 
 from fractions import Fraction as F
@@ -131,7 +137,7 @@ def verify_suite_1():
     assert total_hi * 100000 < 398335 * SCALE  # < 3.98335 < 3.99!
 
     print(
-        f"[PASS 1/6] Theorem 1.1 Exact 10,000-panel directed-integer rational quadrature: "
+        f"[PASS 1/8] Theorem 1.1 Exact 10,000-panel directed-integer rational quadrature: "
         f"Omega_1 < {om1_hi/SCALE:.6f}, Omega_2 > {om2_lo/SCALE:.6f}, Omega_3 < {om3_hi/SCALE:.6f} => total < {total_hi/SCALE:.6f} < 3.98335 < 3.99"
     )
 
@@ -170,7 +176,7 @@ def verify_suite_2():
         assert F(5 * mu5, (mu5 - m) ** 2) < 1
 
     print(
-        f"[PASS 2/6] Exact rational margins: 4-block = +50/399 ({float(margin_4):.6f}), "
+        f"[PASS 2/8] Exact rational margins: 4-block = +50/399 ({float(margin_4):.6f}), "
         f"5-block = +1/8, GEH 2/R = {float(2/R):.12f} < 0.999999972"
     )
 
@@ -227,7 +233,7 @@ def verify_suite_3():
     assert hits == 6 and 49 - hits == 43
 
     print(
-        f"[PASS 3/6] Theorems 1.3-1.4 Triangle classification (k=2..7, clique# = 3), "
+        f"[PASS 3/8] Theorems 1.3-1.4 Triangle classification (k=2..7, clique# = 3), "
         f"anchors T..4T-2, triple d=3*2^(k-1), +43 hits (u={u:,})"
     )
 
@@ -282,7 +288,7 @@ def verify_suite_4():
                             )
                             assert found, f"Counterexample at m={m}: {blocks}"
 
-    print("[PASS 4/6] Theorem 1.2(a) Sharp 2m extremal graph verified exhaustively (m=1, 2) and count-checked (m=3)")
+    print("[PASS 4/8] Theorem 1.2(a) Sharp 2m extremal graph verified exhaustively (m=1, 2) and count-checked (m=3)")
 
 
 # =====================================================================
@@ -329,7 +335,7 @@ def verify_suite_5():
         results.append((exp, *row))
 
     summary = ", ".join(f"2^{e}:0/{L-1} fails,mid={mp},d={td},2d={t2d}" for e, L, k, fc, mp, dt, td, t2d in results)
-    print(f"[PASS 5/6] Cut-graph & midpoint laboratory ({summary})")
+    print(f"[PASS 5/8] Cut-graph & midpoint laboratory ({summary})")
 
 
 # =====================================================================
@@ -372,7 +378,226 @@ def verify_suite_6():
                 break
         assert good_a is not None
 
-    print(f"[PASS 6/6] Theorem 1.3(a) Reduced-residue 4-block admissibility verified (m=2, Q=210, H={H}, dist <= {H+1})")
+    print(f"[PASS 6/8] Theorem 1.3(a) Reduced-residue 4-block admissibility verified (m=2, Q=210, H={H}, dist <= {H+1})")
+
+
+# =====================================================================
+# Suite 7: Correlated s_210 = 175/72, Romanoff s_full, kernel extremum -1/2
+# =====================================================================
+
+def verify_suite_7():
+    # 1. Exact brute-force mod-210 average singular series over all (e mod 12, f mod 12)
+    W = 210
+    cop = [r for r in range(W) if math.gcd(r, W) == 1]
+    cop_set = set(cop)
+    assert len(cop) == 48
+    tot = 0
+    for e in range(12):
+        for f in range(12):
+            d = (pow(2, f + 1, W) - pow(2, e + 1, W)) % W
+            tot += sum(1 for r in cop if (r + d) % W in cop_set)
+    assert tot == 3840
+    s210 = F(W * tot, 48 * 48 * 144)
+    assert s210 == F(175, 72) and s210 > F(455, 192)
+
+    # Check 5 | (2^f - 2^e) => 3 | (2^f - 2^e) for all 1 <= e < f <= 40
+    for e in range(1, 41):
+        for f in range(e + 1, 41):
+            diff = (1 << f) - (1 << e)
+            if diff % 5 == 0:
+                assert diff % 3 == 0
+
+    # 2. Exact rational verification from published Platt-Trudgian Romanoff enclosure
+    #    1.93642 < R_0 < 1.93656 and C_2 > 0.6601618 => s_full = 2 * C_2 * R_0 > 2.55670
+    s_full_lo = 2 * F(6601618, 10000000) * F(193642, 100000)
+    assert s_full_lo > F(25567, 10000)
+    _, log2_hi = log_bounds_rational(F(2), terms=12)
+    assert log2_hi < F(69315, 100000)
+    assert 2 - 2 * log2_hi / s_full_lo > F(1457, 1000)
+
+    # Numerical cross-check on truncated prime list (p < 500, delta = 1..10000)
+    primes = [p for p in range(3, 500) if all(p % q != 0 for q in range(2, math.isqrt(p) + 1))]
+    C2 = 1.0
+    for p in primes:
+        C2 *= 1.0 - 1.0 / ((p - 1) ** 2)
+    ords = []
+    for p in primes:
+        o, v = 1, 2 % p
+        while v != 1:
+            v = (v * 2) % p
+            o += 1
+        ords.append((p, o))
+    N_del = 10000
+    vals = [2.0 * C2] * N_del
+    for p, o in ords:
+        mult = (p - 1.0) / (p - 2.0)
+        for idx in range(o - 1, N_del, o):
+            vals[idx] *= mult
+    s_full_num = sum(vals) / N_del
+    assert 2.55 < s_full_num < 2.57
+
+    # 3. Numerical checks of doubling-map kernel at alpha = 1/(3*2^k) and u(2a) >= 2 u(a)^2 - 1
+    def eval_u(alpha: float, L: int) -> float:
+        k = L // 2
+        K = k * (L - k)
+        ar = ai = br = bi = 0.0
+        for e in range(1, k + 1):
+            ang = -2.0 * math.pi * ((alpha * (1 << e)) % 1.0)
+            ar += math.cos(ang)
+            ai += math.sin(ang)
+        for f in range(k + 1, L + 1):
+            ang = 2.0 * math.pi * ((alpha * (1 << f)) % 1.0)
+            br += math.cos(ang)
+            bi += math.sin(ang)
+        return (ar * br - ai * bi) / K
+
+    for L in (10, 20, 40):
+        k = L // 2
+        alpha_star = 1.0 / (3.0 * (1 << k))
+        u_star = eval_u(alpha_star, L)
+        assert abs(u_star + 0.5) < 4.0 / L, f"L={L}: u_star={u_star}"
+        for j in range(1, 50):
+            a = j / 53.0
+            assert eval_u((2.0 * a) % 1.0, L) + 1e-12 >= 2.0 * (eval_u(a, L) ** 2) - 1.0
+
+    print(
+        f"[PASS 7/8] Theorem 1.5(a)-(c) Exact s_210 = 175/72 > 455/192, Platt-Trudgian s_full > {float(s_full_lo):.5f} "
+        f"(same-block thr > 1.457), numerical checks s_full_trunc ~ {s_full_num:.4f} & u(1/(3*2^k)) ~ -0.5"
+    )
+
+
+# =====================================================================
+# Suite 8: Rough-number graph G_{D_k}[R_u] packing (u=4) & mod-3 Rayleigh (u=5)
+# =====================================================================
+
+def verify_suite_8():
+    # Pure stdlib true-SPF sieve up to 2 * 2^20
+    Xmax = 1 << 20
+    N2_max = 2 * Xmax
+    spf = [0] * N2_max
+    for p in range(2, math.isqrt(N2_max) + 1):
+        if spf[p] == 0:
+            for m in range(p * p, N2_max, p):
+                if spf[m] == 0:
+                    spf[m] = p
+
+    # 1. Certified vertex-disjoint triangle+edge clique cover on G_{D_k}[R_4] at X = 2^16, 2^18, 2^20
+    #    (u = 4 has C = |R_4|/|P| ~ 2.18 > 2, yet strictly certifies alpha(G_{D_k}[R_4]) < |P|!)
+    cert_summary = []
+    for exp in (16, 18, 20):
+        X = 1 << exp
+        L = exp // 2
+        k = L // 2
+        D_k = sorted({(1 << f) - (1 << e) for e in range(1, k + 1) for f in range(k + 1, L + 1)})
+        D_set = set(D_k)
+        # Exact integer roughness predicate P^-(n) > X^{1/4} <=> spf(n)^4 > X (or n prime)
+        verts = []
+        n_primes = 0
+        pos = [-1] * X
+        for off in range(X):
+            sp = spf[X + off]
+            if sp == 0:
+                n_primes += 1
+                pos[off] = len(verts)
+                verts.append(X + off)
+            elif sp * sp * sp * sp > X:
+                pos[off] = len(verts)
+                verts.append(X + off)
+        V = len(verts)
+        adj = [[] for _ in range(V)]
+        for d in D_k:
+            for off in range(X - d):
+                u_i = pos[off]
+                if u_i >= 0:
+                    v_i = pos[off + d]
+                    if v_i >= 0:
+                        adj[u_i].append(v_i)
+                        adj[v_i].append(u_i)
+        adj_sets = [set(a) for a in adj]
+        order = sorted(range(V), key=lambda i: -len(adj[i]))
+        used = bytearray(V)
+        n_tri = 0
+        n_edg = 0
+        for v in order:
+            if used[v]:
+                continue
+            nbs = [u for u in adj[v] if not used[u]]
+            found = None
+            for i in range(len(nbs)):
+                u1 = nbs[i]
+                s1 = adj_sets[u1]
+                for j in range(i + 1, len(nbs)):
+                    u2 = nbs[j]
+                    if u2 in s1:
+                        found = (v, u1, u2)
+                        break
+                if found is not None:
+                    break
+            if found is not None:
+                a, b, c = found
+                # Independently certify actual D_k triangle
+                assert abs(verts[a] - verts[b]) in D_set
+                assert abs(verts[a] - verts[c]) in D_set
+                assert abs(verts[b] - verts[c]) in D_set
+                used[a] = used[b] = used[c] = 1
+                n_tri += 1
+        for v in order:
+            if used[v]:
+                continue
+            for u in adj[v]:
+                if not used[u]:
+                    assert abs(verts[v] - verts[u]) in D_set
+                    used[v] = used[u] = 1
+                    n_edg += 1
+                    break
+        n_sing = V - 3 * n_tri - 2 * n_edg
+        assert n_sing == sum(1 for x in used if not x)
+        clique_ub = n_tri + n_edg + n_sing
+        assert clique_ub < n_primes, f"Failed at 2^{exp}: {clique_ub} >= {n_primes}"
+        expected_r4 = {
+            16: (12573, 5709, 3195, 1211, 566, 4972),
+            18: (44837, 20390, 11283, 4486, 2016, 17785),
+            20: (160287, 73586, 39298, 17692, 7009, 63999),
+        }
+        assert (V, n_primes, n_tri, n_edg, n_sing, clique_ub) == expected_r4[exp]
+        cert_summary.append(f"2^{exp}:UB={clique_ub}<|P|={n_primes}({clique_ub/V:.4f}<{n_primes/V:.4f})")
+
+    # 2. Exact modulo-3 edge counts and Rayleigh quotient on G_{D_k}[R_5] at X = 2^20
+    #    Exact integer roughness predicate P^-(n) > X^{1/5} <=> spf(n)^5 > X (or n prime)
+    X = 1 << 20
+    L, k = 10, 5
+    D_k = [(1 << f) - (1 << e) for e in range(1, k + 1) for f in range(k + 1, L + 1)]
+    is_r5 = bytearray(X)
+    for off in range(X):
+        sp = spf[X + off]
+        if sp == 0 or (sp ** 5) > X:
+            is_r5[off] = 1
+    a_phase = round((1 << (k + 1)) / 3.0) / float(1 << (k + 1))
+    phase = a_phase + 1.0 / 3.0
+    e_tot = 0
+    e_non3 = 0
+    ray_num = 0.0
+    for d in D_k:
+        cnt = 0
+        for off in range(X - d):
+            if is_r5[off] and is_r5[off + d]:
+                cnt += 1
+        e_tot += cnt
+        if d % 3 != 0:
+            e_non3 += cnt
+            sgn = -1.0
+        else:
+            sgn = 1.0
+        ray_num += cnt * sgn * math.cos(2.0 * math.pi * ((d * phase) % 1.0))
+    assert e_non3 == 715302 and e_tot == 2249585, f"Unexpected mod-3 counts: {e_non3}/{e_tot}"
+    q_X = e_non3 / e_tot
+    ray = ray_num / e_tot
+    assert -0.59440 < ray < -0.59438, f"mod-3 Rayleigh mismatch: ray={ray}"
+
+    print(
+        f"[PASS 8/8] Theorem 1.5(d) Certified R_4 clique covers ({', '.join(cert_summary)}) "
+        f"& R_5 exact mod-3 counts q_X = {e_non3}/{e_tot} ({q_X:.5f}), Rayleigh ~ {ray:.5f}"
+    )
 
 
 def main():
@@ -382,7 +607,9 @@ def main():
     verify_suite_4()
     verify_suite_5()
     verify_suite_6()
-    print("\nALL 6 VERIFICATION SUITES PASSED WITH ZERO MISMATCHES.")
+    verify_suite_7()
+    verify_suite_8()
+    print("\nALL 8 VERIFICATION SUITES PASSED WITH ZERO MISMATCHES.")
 
 
 if __name__ == "__main__":

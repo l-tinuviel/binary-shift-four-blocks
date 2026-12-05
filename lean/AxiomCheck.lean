@@ -35,3 +35,17 @@ import BinaryFourBlocks
 #print axioms BinaryFourBlocks.four_block_3m_minus_1_sharpness
 #print axioms BinaryFourBlocks.five_block_3m_sharpness_pigeonhole
 #print axioms BinaryFourBlocks.dyadic_three_cut_pigeonhole
+
+-- KernelAndRough.lean (12 theorems)
+#print axioms BinaryFourBlocks.doubling_quadratic_factor
+#print axioms BinaryFourBlocks.doubling_lower_bound_quantitative
+#print axioms BinaryFourBlocks.ambient_hoffman_one_third
+#print axioms BinaryFourBlocks.mod210_correlated_s210
+#print axioms BinaryFourBlocks.five_div_pow2_diff_implies_three_div
+#print axioms BinaryFourBlocks.bilinear_residual_identity
+#print axioms BinaryFourBlocks.quadratic_block_majorant_identity
+#print axioms BinaryFourBlocks.same_block_sieve_threshold_cert
+#print axioms BinaryFourBlocks.clique_cover_independent_set_bound
+#print axioms BinaryFourBlocks.rough_u4_packing_beats_primes_cert
+#print axioms BinaryFourBlocks.mod3_coprime_nondiv_opposite_residue
+#print axioms BinaryFourBlocks.mod3_rayleigh_obstruction_cert

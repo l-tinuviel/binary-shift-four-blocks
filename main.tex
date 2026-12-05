@@ -26,6 +26,7 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Prb}{\mathbb{P}}
 \newcommand{\ord}{\operatorname{ord}}
@@ -36,10 +37,10 @@
 \newcommand{\calD}{\mathcal{D}}
 \newcommand{\calM}{\mathcal{M}}
 
-\title[{Non-Smooth Four-Block Prime Clusters and Binary Shifts}]{Non-Smooth Four-Block Prime Clusters, Sharp Binary Cut Packing, Bounded-Error Midpoint Prime Pairs, and Triangle-Sieve Reductions for \texorpdfstring{$D = \{2^f - 2^e\}$}{D = {2^f - 2^e}}}
+\title[{Non-Smooth Four-Block Prime Clusters and Binary Shifts}]{Non-Smooth Four-Block Prime Clusters, Sharp Binary Cut Packing, Bounded-Error Midpoint Prime Pairs, Triangle-Sieve Reductions, and Full-Circle Residual Obstructions for \texorpdfstring{$D = \{2^f - 2^e\}$}{D = {2^f - 2^e}}}
 
 \author{l-tinuviel}
-\address{Workflow Orchestrator / Independent Contributor (AI-assisted mathematical draft; see Disclosure in Section~6)}
+\address{Workflow Orchestrator / Independent Contributor (AI-assisted mathematical draft; see Disclosure in Section~7)}
 \email{3161661537@qq.com}
 
 \subjclass[2020]{Primary 11N05, 11N36; Secondary 11P32, 11B30, 11N13}
@@ -52,11 +53,13 @@ We establish an unconditional non-smooth four-block prime-cluster theorem for ad
 
 First, working directly on the interior dyadic interval $J := (X, 3X/2]$ in the unrestricted $W = 1$ Maynard--Tao sieve and splitting collision primes $p \mid \Delta := \prod_{r < t}|h_r - h_t|$ at $y := \exp((\log X)^{1/3})$, we remove the discriminant smoothness hypothesis $P^+(\Delta) \le \varepsilon\log X$ from Merikoski's $3.99$ Chen-switched weighted prime-pair upper bound~\cite{Mer18}. Large collision primes $p \in \calD := \{p > y : p \mid \Delta\}$ are deleted from the sieve divisors and medium sifting product at cost $O_A(X(\log X)^{-A})$, while small collision primes $p \le y$ are retained inside exact collision Euler products whose reference evaluations at $\mathbf{s} = \mathbf{s}' = \mathbf{0}$ uniformly extract the full tuple singular series $\frakS(\calH)$ across mass, single-prime, linear-sieve, and switched convolution terms. Together with a directed-integer rational quadrature certification $\Omega_1 - \Omega_2 + \Omega_3 < 3.983336 < 3.98335 < 3.99$ and a $400$-subblock quadratic lower-bound margin of $+\frac{50}{399}$, this yields $\gg_\varepsilon X^{1 - \varepsilon}$ integers $n \in (X, 3X/2]$ with primes $n + h \in [X, 2X)$ in at least two distinct blocks of any $4$-block partition of size $K_4 = 4m_4$, uniformly in admissible tuples $\calH \subset [0, X^{1/2}]$.
 
-Second, applying the non-smooth four-block theorem directly to literal powers of $2$ proves that at every sufficiently large $X$, all failed interior exponent cuts $c \in [m_4, L - m_4]$ are covered by at most $2$ clusters of length $m_4$ (at most $2m_4$ interior failures, and at most $3m_4 - 1$ failures globally on $[1, L - 1]$), with both bounds strictly attained by extremal graphs having the $4$-block property; moreover, at least one of the three explicit cuts $k - m_4, k, k + m_4$ succeeds with zero additive error at every large $X$.
+Second, applying the non-smooth four-block theorem directly to literal powers of $2$ proves that at every sufficiently large $X$, all failed interior exponent cuts $c \in [m_4, L - m_4]$ are covered by at most $2$ clusters of length $m_4$ (at most $2m_4$ interior failures, and at most $3m_4 - 1$ failures globally on $[1, L - 1]$), with both bounds strictly attained by extremal graphs having the $4$-block property; moreover, at least one of the three explicit cuts $k - m_4, k, k + m_4$ succeeds with zero additive error at every large $X$, and for Lebesgue-almost every fixed cut fraction $t \in (0, 1)$, the failed dyadic scales satisfy $\sum_{N \text{ failed}} 1/N < \infty$.
 
 Third, at the \emph{exact prescribed midpoint} $k = \lfloor L/2 \rfloor$, pairing the four-block theorem with Hausman--Shapiro's reduced-residue variance bound near $0, 2^k, 2\cdot 2^k, 3\cdot 2^k$ and the binary anchors $2^k, 2\cdot 2^k - 2, 3\cdot 2^k \in D_k(X)$ yields primes $p, q \in [X, 2X)$ with $\dist(q - p, D_k(X)) \le H + 1 = O(K_4 \log K_4)$ (and a one-sided positive even error version). We also establish an unconditional $+43$-shift enlargement of $D_k(X)$ inside $[2^k, 2^L)$ via a moving-tuple reduction of Polymath8b's $50$-coordinate sieve and record pointwise $p + h = P_2$ for every literal $h \in D_k(X)$ via Bienvenu--Shao--Ter\"av\"ainen~\cite{BST23}.
 
-Fourth, we prove an exact triangle classification for literal $D_k(X)$: for $a, b \in D_k(X)$, $a + b \in D_k(X) \iff a = b = 2^f - 2^e$ with $1 \le e \le k - 1$ and $k + 1 \le f \le L - 1$, so $\operatorname{Cay}(\Z, \pm D_k)$ has clique number exactly $3$. The explicit moving admissible triple $\{t, t + d, t + 2d\}$ with $d := 3\cdot 2^{k-1} = 2^{k+1} - 2^{k-1} \in D_k(X)$ has difference prime factors exclusively in $\{2, 3\}$, solving literal $D_k(X)$ under the uniform moving-triple $\mathrm{GEH}[\theta]$ ($\theta = 0.999999972$) and on Siegel-zero windows~\cite{MM21}, while ordinary $\mathrm{EH}[\theta]$ ($\theta > 2/3$) gives a $3$-block $1$-cluster theorem. Key finite combinatorial, arithmetic, margin, triangle, and quadrature components are machine-verified by a standalone $32$-theorem zero-\texttt{sorry} Lean~4 library and a $6$-suite zero-dependency Python~3 script.
+Fourth, we prove an exact triangle classification for literal $D_k(X)$: for $a, b \in D_k(X)$, $a + b \in D_k(X) \iff a = b = 2^f - 2^e$ with $1 \le e \le k - 1$ and $k + 1 \le f \le L - 1$, so $\operatorname{Cay}(\Z, \pm D_k)$ has clique number exactly $3$. The explicit moving admissible triple $\{t, t + d, t + 2d\}$ with $d := 3\cdot 2^{k-1} = 2^{k+1} - 2^{k-1} \in D_k(X)$ has difference prime factors exclusively in $\{2, 3\}$, solving literal $D_k(X)$ under the uniform moving-triple $\mathrm{GEH}[\theta]$ ($\theta = 0.999999972$) and on Siegel-zero windows~\cite{MM21}, while ordinary $\mathrm{EH}[\theta]$ ($\theta > 2/3$) gives a $3$-block $1$-cluster theorem.
+
+Fifth, we analyze the full-circle Fourier and rough-number structure of literal $D_k(X)$ directly: we prove the exact doubling-map kernel extremum $\max_{\alpha \in \T} (-\operatorname{Re} S_{D_k}(\alpha))_+/K = \frac{1}{2} + O(1/L)$ (giving ambient Hoffman independence bound $\frac{1}{3} + O(1/L)$); establish an unconditional full-circle Graham--Selberg residual identity $R(X) = (s_{\mathrm{full}} + o(1))XK + \int_{\T} |E_R|^2 \operatorname{Re} S_{D_k}$ (with correlated Romanoff limit $s_{\mathrm{full}} \in (2.55670, 2.55689)$ and asymptotic $L^2$-optimality of $\Lambda_R$); deduce an unconditional same-block upper-sieve reduction proving $\int_{\T} |E_R|^2 g = O(XK)$ (with no $\log X$ loss) and reducing literal $D_k(X)$ to a pure upper-sieve constant $< 1.457$ on same-block shifts; and establish two sharp unconditional obstructions---an additive-large-sieve $L^4$ divergence $\int_{\T} |E_R|^4 \gg X^3/(R^2 \log R)$ ruling out full-circle $L^4$ Cauchy--Schwarz even under GRH, and a modulo-$3$ arithmetic spectral obstruction $\lambda_{\min}(D^{-1/2}A_{\mathcal{R}_u}D^{-1/2}) \le -\frac{1}{2} - \frac{q_X}{2} + O(1/L)$ on rough-number graphs $G_{D_k}[\mathcal{R}_u]$ ($u > \beta_2 \approx 4.266$), alongside exact finite-$X$ disjoint triangle-and-edge packings certifying $\alpha(G_{D_k}[\mathcal{R}_4]) < |\mathbb{P} \cap [X, 2X)|$ past the $C = 2$ density wall. Key finite combinatorial, arithmetic, margin, triangle, quadrature, and graph-packing components are machine-verified by a standalone $44$-theorem zero-\texttt{sorry} Lean~4 library and an $8$-suite zero-dependency Python~3 script.
 \end{abstract}
 
 \maketitle
@@ -78,12 +81,13 @@ for any integer cut $1 \le c \le L - 1$. At the prescribed midpoint $c = k$, the
 
 In the companion paper~\cite{PaperE}, we proved unconditional rough-partner lower bounds $P^-(p + h) > X^{0.30029453}$ for moving even shifts $h \le X^{0.2501}$, small-prime Liouville parity balance on $D_k(X)$, exact $L^2/L^4$ exponential-sum moments, and a sharp primorial Romanoff--fluctuation duality reducing cross-band prime-pair overlap via second moments to $\frac{1}{C_{\mathrm{lo}}} + \frac{1}{C_{\mathrm{hi}}} > 1$, where the Elliott--Halberstam level $C = 2$ sits precisely on the parity knife-edge.
 
-The present paper pushes beyond second-moment and rough-partner methods in four directions:
+The present paper pushes beyond second-moment and rough-partner methods in five directions:
 \begin{enumerate}[label=\textup{(\arabic*)}]
   \item We remove the smoothness assumption $P^+(\Delta) \le \varepsilon\log X$ from Merikoski's $3.99$ Chen-switched weighted prime-pair upper bound~\cite{Mer18} in the unrestricted $W = 1$ setting on $J = (X, 3X/2]$, obtaining a \emph{global unconditional non-smooth four-block prime-cluster theorem} for arbitrary admissible moving $K$-tuples $\calH \subset [0, X^{1/2}]$.
-  \item Applying this directly to literal powers of $2$ sharpens the global binary cut-exception bound to at most $2$ clusters of width $m_4$ ($2m_4$ interior failures, $3m_4 - 1$ globally, both strictly attained by extremal graphs having the $4$-block property) and yields an exact zero-error three-cut theorem $q - p \in D_{k-m_4}(X) \cup D_k(X) \cup D_{k+m_4}(X)$ at the midpoint.
+  \item Applying this directly to literal powers of $2$ sharpens the global binary cut-exception bound to at most $2$ clusters of width $m_4$ ($2m_4$ interior failures, $3m_4 - 1$ globally, both strictly attained by extremal graphs having the $4$-block property), yields an exact zero-error three-cut theorem $q - p \in D_{k-m_4}(X) \cup D_k(X) \cup D_{k+m_4}(X)$ at the midpoint, and implies $\sum_{N \text{ failed}} 1/N < \infty$ for almost every fixed cut ratio $t \in (0, 1)$.
   \item At the exact prescribed midpoint $k = \lfloor L/2 \rfloor$, we obtain unconditional bounded-additive-error prime pairs $\dist(q - p, D_k(X)) \le O(K_4 \log K_4)$, an unconditional $+43$-shift enlargement of $D_k(X)$, and exact pointwise $p + h = P_2$ for every $h \in D_k(X)$.
   \item For literal $D_k(X)$ itself, we classify all triangles in $\operatorname{Cay}(\Z, \pm D_k)$ ($a, b, a+b \in D_k \iff a = b = 2^f - 2^e$ with $1 \le e \le k - 1$ and $k + 1 \le f \le L - 1$, clique number $= 3$) and exploit the explicit moving admissible triple $\{t, t + 3\cdot 2^{k-1}, t + 6\cdot 2^{k-1}\}$ to bypass the $C = 2$ second-moment barrier under moving-triple $\mathrm{GEH}[0.999999972]$ and on Siegel-zero windows.
+  \item We establish the full-circle Fourier and rough-number landscape of literal $D_k(X)$: an exact $5$-line proof that $\max_{\alpha \in \T} g(\alpha)/K = \frac{1}{2} + O(1/L)$, an unconditional full-circle Graham--Selberg residual identity $R(X) = (s_{\mathrm{full}} + o(1))XK + \int_{\T} |E_R|^2 \operatorname{Re} S_{D_k}$ with optimal $L^2$ energy $\frac{1}{2}X\log X$, an unconditional same-block upper-sieve reduction (proving $\int_{\T}|E_R|^2 g = O(XK)$ with no $\log X$ loss and reducing literal $D_k(X)$ to a same-block upper-sieve factor $< 1.457$), and two sharp unconditional obstructions (full-circle $L^4$ divergence of $E_R$ and a modulo-$3$ spectral obstruction on rough-number graphs $G_{D_k}[\mathcal{R}_u]$).
 \end{enumerate}
 
 \subsection{Statement of main results}
@@ -131,6 +135,11 @@ Let $L := \lfloor (\log_2 X)/2 \rfloor$, $k := \lfloor L/2 \rfloor$, and let $m_
     q - p \;\in\; D_{k - m_4}(X) \;\cup\; D_k(X) \;\cup\; D_{k + m_4}(X).
   \end{equation}
   In particular, at least one fixed offset $s \in \{-m_4, 0, m_4\}$ yields literal prime pairs in $D_{k + s}(2^N)$ on a set of dyadic scales $N \in \N$ of upper density at least $1/3$.
+  \item \textup{(Almost-every cut ratio succeeds with summable reciprocal failures.)} For Lebesgue-almost every fixed cut fraction $t \in (0, 1)$, letting $L(N) := \lfloor N/2 \rfloor$ and $c_t(N) := \lfloor t L(N) \rfloor$ (treating $c_t(N) = 0$ as failed), the set of dyadic scales $N \ge 2$ at which $c_t(N)$ fails on $[2^N, 2^{N+1})$ satisfies
+  \[
+    \sum_{\substack{N \ge 2 \\ c_t(N)\text{ fails at } 2^N}} \frac{1}{N} \;<\; \infty
+  \]
+  (in particular, $c_t(N)$ succeeds on a set of dyadic scales of logarithmic density $1$, though this argument leaves the prescribed midpoint $t = 1/2$ open).
 \end{enumerate}
 \end{theorem}
 
@@ -167,8 +176,57 @@ Let $L := \lfloor (\log_2 X)/2 \rfloor$, $k := \lfloor L/2 \rfloor$, $T := 2^k$,
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}[Full-circle Graham--Selberg residual identity, kernel extremum, same-block reduction, and norm/spectral obstructions]\label{thm:residual}
+Let $I := [X, 2X) \cap \Z$, $L := \lfloor (\log_2 X)/2 \rfloor$, $k := \lfloor L/2 \rfloor$, $K := |D_k(X)| = k(L - k)$, $P(\alpha) := \sum_{n \in I} \Lambda(n) e(n\alpha)$, $S_{D_k}(\alpha) := \sum_{d \in D_k(X)} e(d\alpha)$, $u(\alpha) := K^{-1}\operatorname{Re} S_{D_k}(\alpha)$, and $g(\alpha) := (-\operatorname{Re} S_{D_k}(\alpha))_+$. For a truncation level $R \ge 2$, set $\Lambda_R(n) := \sum_{d \mid n,\, d \le R} \mu(d)\log(R/d)$, $E_R(n) := \Lambda(n) - \Lambda_R(n)$, and $E_R(\alpha) := \sum_{n \in I} E_R(n) e(n\alpha)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \textup{(Exact correlated Hardy--Littlewood limit and doubling-map kernel extremum.)} As $X \to \infty$, the average pair singular series on $D_k(X)$ converges to the correlated Romanoff constant
+  \begin{equation}\label{eq:sfull}
+    s_{\mathrm{full}} := 2 C_2 R_0, \qquad
+    R_0 := \sum_{\substack{m \ge 1\text{ odd} \\ m\text{ squarefree}}} \frac{1}{\ord_m(2)} \prod_{p \mid m} \frac{1}{p - 2},
+  \end{equation}
+  which satisfies $2.55670 < s_{\mathrm{full}} < 2.55689$ by the published Romanoff enclosure $1.93642 < R_0 < 1.93656$~\cite{PT15} (and the complete mod-$210$ residue-period average underlying the limiting local factor equals $s_{210} = \frac{175}{72} > \frac{455}{192}$, strictly above the independent Euler product because $5 \mid (2^f - 2^e) \implies 3 \mid (2^f - 2^e)$). Moreover, uniformly in $L \ge 4$,
+  \begin{equation}\label{eq:kernel-max}
+    \max_{\alpha \in \T} \frac{g(\alpha)}{K} \;=\; \frac{1}{2} + O\!\left(\frac{1}{L}\right),
+  \end{equation}
+  attained up to $O(1/L)$ at $\alpha = (3\cdot 2^k)^{-1}$. Consequently every $D_k(X)$-free subset of $\Z$ has upper density at most $\frac{1}{3} + O(1/L)$.
+  \item \textup{(Unconditional full-circle Graham--Selberg residual identity and $L^2$-optimality.)} For any fixed $0 < \theta < 1/2$ with $R = X^\theta$, or $R = X^{1/2}(\log X)^{-B}$ for a sufficiently large constant $B$ (corresponding to $\theta = 1/2$), the weighted count $R(X) := \sum_{d \in D_k(X)} \sum_{n, n+d \in I} \Lambda(n)\Lambda(n+d)$ satisfies unconditionally, with no major-arc excision,
+  \begin{align}\label{eq:full-circle-ER}
+    R(X) &\;=\; \bigl(s_{\mathrm{full}} + o(1)\bigr) X K + \int_{\T} |E_R(\alpha)|^2 \operatorname{Re} S_{D_k}(\alpha)\,d\alpha \nonumber\\
+         &\;\ge\; \bigl(s_{\mathrm{full}} + o(1)\bigr) X K - \int_{\T} |E_R(\alpha)|^2 g(\alpha)\,d\alpha.
+  \end{align}
+  Furthermore, over all level-$R$ divisor sums $W_R(n) = \sum_{d \mid n,\, d \le R} \lambda_d$ with $R^2 = o(X)$,
+  \begin{equation}\label{eq:L2-opt}
+    \min_{\lambda} \|\Lambda - W_R\|_{\ell^2(I)}^2 \;=\; X(\log X - \log R) + o(X\log X),
+  \end{equation}
+  attained asymptotically by $\Lambda_R$ (cutting residual $L^2$ energy in half to $(\frac{1}{2} + o(1))X\log X$ at $R = X^{1/2}(\log X)^{-B}$).
+  \item \textup{(Unconditional same-block upper-sieve reduction and $O(XK)$ bound.)} Let $J_1 := [1, k] \cap \Z$, $J_2 := [k+1, L] \cap \Z$, $T(h) := \sum_{n, n+h \in I} \Lambda(n)\Lambda(n+h)$, and define the dimensionless same-block prime-pair average
+  \[
+    M_{\mathrm{same}}(X) := \frac{1}{2}\sum_{j=1}^2 \frac{1}{|J_j|^2}\sum_{\substack{a, b \in J_j \\ a \ne b}} \frac{T(|2^a - 2^b|)}{X}.
+  \]
+  Then for any fixed $0 < \theta < 1/2$ with $R = X^\theta$, or $R = X^{1/2}(\log X)^{-B}$ for sufficiently large $B$ (with $\theta = 1/2$), unconditionally:
+  \begin{align}\label{eq:same-block-red}
+    \frac{\int_{\T} |E_R|^2 g}{X K} &\;\le\; 2(1 - \theta)\log 2 + \frac{1}{2} M_{\mathrm{same}}(X) - \frac{R(X)}{2 X K} + o(1), \nonumber\\
+    \frac{R(X)}{X K} &\;\ge\; 2 s_{\mathrm{full}} - 4(1 - \theta)\log 2 - M_{\mathrm{same}}(X) + o(1).
+  \end{align}
+  In particular, $\int_{\T} |E_R|^2 g = O(X K)$ holds unconditionally (with no $\log X$ loss), and literal prime pairs $p, q \in I$ with $q - p \in D_k(X)$ follow for all large $X$ from the pure upper-sieve bound $\limsup_{X \to \infty} M_{\mathrm{same}}(X)/s_{\mathrm{full}} < 2 - \frac{2\log 2}{s_{\mathrm{full}}}$ (in particular, any factor strictly below $1.457$ suffices).
+  \item \textup{(Unconditional $L^4$/H\"older norm obstructions and modulo-$3$ rough-number spectral obstruction.)}
+  \begin{itemize}[leftmargin=1.5em]
+    \item For every fixed $0 < \varepsilon < 1/2$ and $R = X^{1/2 - \varepsilon}$ (or $R = X^{1/2}(\log X)^{-B}$ with $B > 3/2$), primes $2R < p \le 4R$ and the additive large sieve unconditionally force
+    \begin{equation}\label{eq:L4-lb}
+      \int_{\T} |E_R(\alpha)|^4\,d\alpha \;\gg\; \frac{X^3}{R^2 \log R},
+    \end{equation}
+    so $(X\log X)^{-2}\int_{\T} |E_R|^4 \to \infty$, ruling out unexcised full-circle $L^4$ Cauchy--Schwarz even under GRH and pair correlation. Likewise, on fixed mod-$210$ minor arcs $\mathfrak{m}_{210} := \T \setminus \bigcup_{q \mid 210}\bigcup_{(a, q) = 1} \{\alpha \in \T : |\alpha - a/q| \le C/X\}$ (for any fixed $C \ge 1$), every fixed H\"older exponent $q \in [1, \infty)$ satisfies $\|P\|_{L^{2q'}(\mathfrak{m}_{210})}^2 \|g\|_{L^q}/(XK) \gg X^{1/q}/\log X \to \infty$, while at $q = \infty$, $\|P\|_{L^2(\mathfrak{m}_{210})}^2 \|g\|_{L^\infty}/(XK) \sim \frac{1}{2}\log X \to \infty$.
+    \item For the induced rough-number graph $G_{D_k}[\mathcal{R}_u]$ on $\mathcal{R}_u := \{n \in I : P^-(n) > X^{1/u}\}$, Buchstab's asymptotic gives $|\mathbb{P} \cap I|/|\mathcal{R}_u| \to (u\omega(u))^{-1}$, which exceeds $1/3$ whenever $u\omega(u) < 3$ (numerically $u \in (2, 5.34\dots)$, e.g.\ $u = 4, 5$). Let $D^{-1/2} A_{\mathcal{R}_u} D^{-1/2}$ be the normalized adjacency matrix (with zero row and column at any isolated vertex); whenever the edge count $E := \sum_{d \in D_k} E_d > 0$, putting $q_X := E^{-1}\sum_{3 \nmid d} E_d$, the explicit arithmetic test vector $\sqrt{\deg(n)}\,F(n)$ with $F(n) = \chi_3(n) e((a + 1/3)n)$ ($a$ the nearest multiple of $2^{-(k+1)}$ to $1/3$) unconditionally satisfies
+    \begin{equation}\label{eq:mod3-spec}
+      \lambda_{\min}\bigl(D^{-1/2} A_{\mathcal{R}_u} D^{-1/2}\bigr) \;\le\; -\frac{1}{2} - \frac{q_X}{2} + O\!\left(\frac{1}{E}\sum_{e, f} 2^{e - k} E_{2^f - 2^e}\right).
+    \end{equation}
+    For every fixed $u > \beta_2 \approx 4.266$ (including $u = 4.5, 5$), the $2$-dimensional lower sieve and Romanoff upper bound unconditionally force $E > 0$, $q_X \gg_u 1$, and hence $\lambda_{\min} \le -\frac{1}{2} - \delta_u$ for all large $X$, preventing the normalized Hoffman degree-volume bound $\frac{-\lambda_{\min}}{1 - \lambda_{\min}}$ on $G_{D_k}[\mathcal{R}_u]$ from converging to $1/3$ (whereas restricting to $D_k^{(3)} := \{d \in D_k : 3 \mid d\}$ yields $q_X \equiv 0$).
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
 \subsection{Outline of the paper}
-Section~\ref{sec:four-block} proves Theorem~\ref{thm:four-block} in full on $J = (X, 3X/2]$, establishing the $W = 1$ mass and single-prime asymptotics, splitting collision primes at $y = \exp(U^{1/3})$, deriving the exact collision Euler products and overlap remainder, certifying $\Omega_1 - \Omega_2 + \Omega_3 < 3.98335 < 3.99$, and deriving the $+\frac{50}{399}$ four-block lower-bound margin. Section~\ref{sec:cuts} proves Theorem~\ref{thm:cuts} and constructs the sharp extremal graphs. Section~\ref{sec:midpoint} proves Theorem~\ref{thm:midpoint}. Section~\ref{sec:triangle} proves Theorem~\ref{thm:triangle} and reports exact finite-$X$ cut-graph and triple-hit computations at $X = 2^{16}, 2^{18}, 2^{20}$. Section~\ref{sec:verification} documents our standalone $32$-theorem zero-\texttt{sorry} Lean~4 library, $6$-suite Python verification script, and AI-assistance disclosure.
+Section~\ref{sec:four-block} proves Theorem~\ref{thm:four-block} in full on $J = (X, 3X/2]$, establishing the $W = 1$ mass and single-prime asymptotics, splitting collision primes at $y = \exp(U^{1/3})$, deriving the exact collision Euler products and overlap remainder, certifying $\Omega_1 - \Omega_2 + \Omega_3 < 3.98335 < 3.99$, and deriving the $+\frac{50}{399}$ four-block lower-bound margin. Section~\ref{sec:cuts} proves Theorem~\ref{thm:cuts} and constructs the sharp extremal graphs. Section~\ref{sec:midpoint} proves Theorem~\ref{thm:midpoint}. Section~\ref{sec:triangle} proves Theorem~\ref{thm:triangle} and reports exact finite-$X$ cut-graph and triple-hit computations at $X = 2^{16}, 2^{18}, 2^{20}$. Section~\ref{sec:residual} proves Theorem~\ref{thm:residual} and reports exact finite-$X$ rough-number clique-cover certificates and modulo-$3$ Rayleigh quotients. Section~\ref{sec:verification} documents our standalone $44$-theorem zero-\texttt{sorry} Lean~4 library, $8$-suite Python verification script, and AI-assistance disclosure.
 
 %======================================================================
 \section{Proof of Theorem~\ref{thm:four-block}: Removing Smoothness from Merikoski's \texorpdfstring{$3.99$}{3.99}}\label{sec:four-block}
@@ -376,6 +434,13 @@ For the global bound on $\{1, \dots, L - 1\}$, suppose $r$ cuts fail altogether.
   [k + m_4 + 1,\; k + 2m_4].
 \]
 By Theorem~\ref{thm:four-block}\textup{(b)}, there exist primes $X \le p < q < 2X$ whose difference crosses at least one of $k - m_4, k, k + m_4$, proving~\eqref{eq:three-cut}. (Alternatively, one may apply Merikoski's smooth Proposition~18~\cite{Mer18} directly to this bounded-span window: set $N := \lfloor 3X/4 \rfloor$ and add the common translation $\lceil X - N \rceil$ to all $4m_4$ powers of $2$, so all shifts lie in $[0, N]$, all pairwise differences $2^v - 2^u = 2^u(2^{v-u} - 1)$ are $2^{4m_4}$-smooth, and all resulting primes $n + h_r$ with $n \in [N, 2N]$ lie in $[X, 2X)$.) Applying pigeonhole over $N \in \{N_0, \dots, N_0 + M - 1\}$ (arithmetic component \texttt{dyadic\_three\_cut\_pigeonhole}) shows that at least one fixed $s \in \{-m_4, 0, m_4\}$ succeeds on a set of dyadic scales $N$ of upper density $\ge 1/3$.
+\emph{Part \textup{(d)}.} For each $N \ge N_0$ (large enough for Part~(a) at $X = 2^N$), at most $3m_4 - 1$ cuts $c \in \{1, \dots, L(N) - 1\}$ fail at $2^N$; counting $c = 0$ (which occurs for $0 < t < 1/L(N)$) as failed as well, at most $3m_4$ integer values of $c_t(N) = \lfloor t L(N) \rfloor$ fail. Because $c_t(N)$ takes each integer value on a subinterval of $t \in (0, 1)$ of Lebesgue measure $1/L(N)$, we have $\operatorname{meas}\{t \in (0, 1) : c_t(N)\text{ fails at } 2^N\} \le 3m_4 / L(N) \ll m_4 / N$. By Tonelli's theorem,
+\[
+  \int_0^1 \left(\sum_{\substack{N \ge N_0 \\ c_t(N)\text{ fails at } 2^N}} \frac{1}{N}\right) dt
+  \;=\; \sum_{N \ge N_0} \frac{\operatorname{meas}\{t \in (0, 1) : c_t(N)\text{ fails at } 2^N\}}{N}
+  \;\ll\; \sum_{N \ge N_0} \frac{m_4}{N^2} \;<\; \infty,
+\]
+so the inner series converges for Lebesgue-almost every $t \in (0, 1)$.
 \end{proof}
 
 %======================================================================
@@ -453,22 +518,111 @@ $2^{20}$ & $10$ & $5$ & $0 / 9$ & $299{,}664$ & $48$ & $13{,}585$ & $13{,}687$ \
 \end{table}
 
 %======================================================================
+\section{Full-Circle Residual Analysis, Kernel Extremum, Same-Block Reduction, and Spectral Obstructions: Proof of Theorem~\ref{thm:residual}}\label{sec:residual}
+%======================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:residual}]
+\emph{Part \textup{(a)}.} For an odd prime $p$ and $d = 2^f - 2^e$ ($1 \le e \le k < f \le L$), we have $p \mid d \iff \ord_p(2) \mid (f - e)$, and more generally for odd squarefree $m$, $m \mid d \iff \ord_m(2) \mid (f - e)$. Expanding the Hardy--Littlewood pair singular series
+\[
+  \frakS(d) = 2 C_2 \prod_{\substack{p > 2 \\ p \mid d}} \frac{p - 1}{p - 2}
+  = 2 C_2 \sum_{\substack{m \ge 1\text{ odd} \\ m\text{ squarefree},\; m \mid d}} \prod_{p \mid m} \frac{1}{p - 2},
+\]
+the proportion of pairs $(e, f) \in [1, k] \times [k + 1, L]$ with $\ord_m(2) \mid (f - e)$ tends to $1/\ord_m(2)$ as $L \to \infty$, while for every finite $L$ it is uniformly $O(1/\ord_m(2))$ (and vanishes whenever $\ord_m(2) > L$). Since the Romanoff series $R_0 = \sum_{m \text{ odd sqfree}} \frac{1}{\ord_m(2)}\prod_{p \mid m}\frac{1}{p-2}$ converges~\cite{PR03} with published enclosure $1.93642 < R_0 < 1.93656$~\cite{PT15}, dominated convergence yields $\frac{1}{K}\sum_{d \in D_k(X)} \frakS(d) \to s_{\mathrm{full}} = 2 C_2 R_0 \in (2.55670, 2.55689)$ (numerically cross-checked and rationally enclosed from $R_0, C_2$ in \texttt{verify\_paper\_F.py}, Suite~7). For the complete mod-$210$ residue-period average underlying the limiting local factor, the divisibility implication $5 \mid (2^f - 2^e) \implies 3 \mid (2^f - 2^e)$ (\texttt{five\_\allowbreak div\_\allowbreak pow2\_\allowbreak diff\_\allowbreak implies\_\allowbreak three\_\allowbreak div}) elevates the exact average over $(e \bmod 12, f \bmod 12)$ (enumerated in Suite~7 as $3{,}840$ coprime pairs) from the independent product $455/192$ to $s_{210} = \frac{175}{72}$ (arithmetic checked in \texttt{mod210\_\allowbreak correlated\_\allowbreak s210}).
+
+For the kernel extremum~\eqref{eq:kernel-max}, recall $u(\alpha) = \frac{1}{K}\sum_{e \le k < f \le L} \cos(2\pi(2^f - 2^e)\alpha)$. Doubling $\alpha \mapsto 2\alpha$ translates the exponent rectangle $[1, k] \times [k+1, L]$ by $(1, 1)$, altering at most $k + (L - k) = L$ of the $K = k(L - k)$ terms, so uniformly in $\alpha \in \T$,
+\[
+  u(2\alpha) = u(\alpha) + O(1/L).
+\]
+On the other hand, $\cos(2t) = 2\cos^2 t - 1$ and Jensen's inequality give
+\[
+  u(2\alpha) = \frac{1}{K}\sum_{d \in D_k} \bigl(2\cos^2(2\pi d\alpha) - 1\bigr) \;\ge\; 2 u(\alpha)^2 - 1.
+\]
+Combining the two displays yields $(2u(\alpha) + 1)(u(\alpha) - 1) = 2 u(\alpha)^2 - u(\alpha) - 1 \le O(1/L)$, whence $u(\alpha) \ge -\frac{1}{2} - O(1/L)$ uniformly in $\alpha \in \T$ (the exact quantitative integer factorization and implication are machine-verified in \texttt{doubling\_\allowbreak quadratic\_\allowbreak factor} and \texttt{doubling\_\allowbreak lower\_\allowbreak bound\_\allowbreak quantitative}). For the reverse bound, evaluate at $\alpha = (3\cdot 2^k)^{-1}$: the normalized low-block sum $\frac{1}{k}\sum_{e=1}^k e(-2^{e-k}/3)$ equals $1 + O(1/k)$ by geometric decay of phases, while every high-block term $e(2^{f-k}/3)$ ($f > k$) has real part $-1/2$ and alternating imaginary parts $\pm i\sqrt{3}/2$, giving $u((3\cdot 2^k)^{-1}) = -\frac{1}{2} + O(1/L)$ and proving~\eqref{eq:kernel-max}. If $S \subset [1, N]$ is $D_k$-free of density $\delta = |S|/N$, then as $N \to \infty$ (with $L$ fixed),
+\[
+  0 = \int_{\T} |\widehat{\ind_S}|^2 u
+  = \delta^2 N + O(2^L) + \int_{\T} \bigl|\widehat{\ind_S} - \delta \widehat{\ind_{[1,N]}}\bigr|^2 u
+  \;\ge\; \delta^2 N - \left(\frac{1}{2} + O\!\left(\frac{1}{L}\right)\right)\delta(1-\delta)N + O(2^L),
+\]
+forcing $\limsup_{N \to \infty} |S \cap [1, N]|/N \le \frac{1}{3} + O(1/L)$ (\texttt{ambient\_\allowbreak hoffman\_\allowbreak one\_\allowbreak third}).
+
+\emph{Part \textup{(b)}.} Let $P_R(\alpha) := \sum_{n \in I} \Lambda_R(n) e(n\alpha)$, so $E_R(\alpha) = P(\alpha) - P_R(\alpha)$ and pointwise on $\T$ (\texttt{bilinear\_residual\_identity}):
+\[
+  |P(\alpha)|^2 = 2\operatorname{Re}\bigl(P(\alpha)\overline{P_R(\alpha)}\bigr) - |P_R(\alpha)|^2 + |E_R(\alpha)|^2.
+\]
+Integrating against $\operatorname{Re} S_{D_k}(\alpha)$ over $\T$ yields two physical-space sums plus $\int_{\T} |E_R|^2 \operatorname{Re} S_{D_k}$. For each $h \in D_k(X)$ ($h \le X^{1/2}$):
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{Mixed term:} $2\int_{\T}\operatorname{Re}(P\overline{P_R})\cos(2\pi h\alpha)\,d\alpha = \sum_{n, n+h \in I} [\Lambda(n)\Lambda_R(n+h) + \Lambda_R(n)\Lambda(n+h)]$. In either orientation, expanding $\lambda_d = \mu(d)\log(R/d)$ gives main term $(X - h)\sum_{d \le R,\, (d, h) = 1} \lambda_d/\phi(d) = (\frakS(h) + o(1))X$ by Goldston--Y{\i}ld{\i}r{\i}m~\cite[Lemma~2.1]{GY03}. Non-reduced classes $(d, h) > 1$ contribute $O(R(\log X)^3)$ (only prime powers dividing $(d, h)$), while reduced classes incur total error at most $2(\log R)\sum_{d \le R} \Delta(d)$, where $\Delta(d)$ is the maximal $\psi$-discrepancy over reduced classes modulo $d$ and endpoints up to $2X$. By Bombieri--Vinogradov, this is $O_A(X (\log R) (\log X)^{-A})$ uniformly in $h \le X^{1/2}$ for $R \le X^{1/2}(\log X)^{-B(A)}$; summing over all $K$ shifts gives $(2 s_{\mathrm{full}} + o(1)) X K$.
+  \item \emph{Divisor--divisor term:} Expanding $\Lambda_R(n) = \sum_{q \le R} b_q c_q(n)$ with $b_q := \sum_{d \le R,\, q \mid d} \lambda_d/d$, CRT gives $\sum_{n, n+h \in I} \Lambda_R(n)\Lambda_R(n+h) = (X - h)\sum_{q \le R} b_q^2 c_q(h) + O(R^2 (\log R)^2)$. For squarefree $q \le R^{1/2}$, \cite[Lemma~2.1]{GY03} gives $b_q = \mu(q)/\phi(q) + O(q^{-1}e^{-c\sqrt{\log R}})$; for $q > R^{1/2}$, $|b_q| \ll (\log R)^2/q$ and $|c_q(h)| \le (q, h)$ with $\sum_{q > Y} (q, h)/q^2 \ll \tau(h)/Y$ yield tail $o(1)$ uniformly in $1 \le h \le X^{1/2}$. Summing over $h \in D_k(X)$ yields $(s_{\mathrm{full}} + o(1)) X K$.
+\end{itemize}
+Subtracting the divisor--divisor sum from the mixed sum establishes~\eqref{eq:full-circle-ER} with no major-arc excision.
+
+For $L^2$-optimality~\eqref{eq:L2-opt}, expand any $W_R(n) = \sum_{d \mid n,\, d \le R} \lambda_d$ in Ramanujan sums as $W_R(n) = \sum_{q \le R} b_q c_q(n)$ ($b_q = \sum_{q \mid d}\lambda_d/d$, so $\lambda_1 = \sum_{q \le R}\mu(q)b_q$). By the Montgomery--Vaughan separated-frequency inequality~\cite{MV74}, $\sum_{n \in I} |W_R(n)|^2 = (X + O(R^2))\sum_{q \le R} \phi(q)|b_q|^2$. At fixed $\lambda_1$, Cauchy--Schwarz minimizes $\sum_{q \le R}\phi(q)|b_q|^2$ at $|\lambda_1|^2 / G_R$ where $G_R := \sum_{q \le R} \mu^2(q)/\phi(q) = \log R + O(1)$. Since $W_R(p) = \lambda_1$ on every prime $p \in I$ and proper prime powers contribute $o(\sqrt{X\log X})$ in $\ell^2(I)$, minimizing the scalar quadratic $X\log X - 2\lambda_1 X + (1 + o(1))\lambda_1^2 X / \log R$ over $\lambda_1$ yields the lower bound $\min_\lambda \|\Lambda - W_R\|_{\ell^2(I)}^2 \ge X(\log X - \log R) + o(X\log X)$ (at $\lambda_1 = (1 + o(1))\log R$). Conversely, for the explicit weight $\Lambda_R(n)$, Goldston--Y{\i}ld{\i}r{\i}m~\cite[\S5]{GY03} gives the diagonal moment $\sum_{n \in I} \Lambda_R(n)^2 = X\log R + o(X\log X)$, while $\Lambda_R(p) = \log R$ on primes $p \in I$ (since $p > R$) and Cauchy--Schwarz on proper prime powers give $\sum_{n \in I} \Lambda(n)\Lambda_R(n) = X\log R + o(X\log X)$, whence $\|\Lambda - \Lambda_R\|_{\ell^2(I)}^2 = X(\log X - \log R) + o(X\log X)$, proving~\eqref{eq:L2-opt}.
+
+\emph{Part \textup{(c)}.} Set $U_j(\alpha) := |J_j|^{-1}\sum_{e \in J_j} e(2^e\alpha)$ ($j = 1, 2$), so $u(\alpha) = \operatorname{Re}(U_2(\alpha)\overline{U_1(\alpha)})$ and pointwise on $\T$ (\texttt{quadratic\_block\_majorant\_identity}):
+\[
+  \frac{g(\alpha)}{K} = \bigl(-\operatorname{Re}(U_2\overline{U_1})\bigr)_+
+  \;\le\; \frac{1}{4}|U_1(\alpha) - U_2(\alpha)|^2
+  = \frac{1}{4}|U_1(\alpha)|^2 + \frac{1}{4}|U_2(\alpha)|^2 - \frac{1}{2} u(\alpha).
+\]
+Multiplying by $|E_R(\alpha)|^2$ and integrating over $\T$ (dividing by $X$):
+\begin{itemize}[leftmargin=1.8em]
+  \item In $\frac{1}{4}|U_j|^2 = \frac{1}{4|J_j|} + \frac{1}{4|J_j|^2}\sum_{a \ne b \in J_j} e((2^a - 2^b)\alpha)$, the diagonal term contributes $\frac{1}{4|J_j|}\cdot\frac{1}{X}\|E_R\|_2^2 = \frac{1}{4|J_j|}(1 - \theta + o(1))\log X = (1 - \theta)\log 2 + o(1)$ for each $j \in \{1, 2\}$ (since $|J_j| = \frac{\log X}{4\log 2} + O(1)$), totaling $2(1 - \theta)\log 2 + o(1)$.
+  \item Each off-diagonal shift $h = |2^a - 2^b| > 0$ within $J_j$ satisfies $X^{-1}\int_{\T} |E_R|^2 \cos(2\pi h\alpha)\,d\alpha = T(h)/X - \frakS(h) + o(1)$ uniformly by Part~(b); averaging over $a \ne b \in J_j$ ($j = 1, 2$) yields $\frac{1}{2}(M_{\mathrm{same}}(X) - s_{\mathrm{full}}) + o(1)$ by the same order-of-$2$ Romanoff limit~\eqref{eq:sfull}.
+  \item The cross term $-\frac{1}{2 X}\int_{\T} |E_R|^2 u$ equals $-\frac{R(X)}{2 X K} + \frac{s_{\mathrm{full}}}{2} + o(1)$ by~\eqref{eq:full-circle-ER}.
+\end{itemize}
+Canceling $\pm \frac{1}{2}s_{\mathrm{full}}$ gives the first inequality in~\eqref{eq:same-block-red}; substituting into~\eqref{eq:full-circle-ER} gives $\frac{R(X)}{XK} \ge s_{\mathrm{full}} - 2(1-\theta)\log 2 - \frac{1}{2}M_{\mathrm{same}}(X) + \frac{R(X)}{2XK} + o(1)$, and multiplying by $2$ yields the second inequality in~\eqref{eq:same-block-red}. By the uniform $2$-dimensional Selberg upper sieve~\cite[Theorem~5.7]{HR74}, the prime-pair count for every positive even shift $h \le X^{1/2}$ is $O(X\frakS(h)/(\log X)^2)$ (and pairs involving proper prime powers contribute $O(X^{1/2}(\log X)^2)$ per shift), so $T(h) \ll X\frakS(h)$ uniformly and hence $\int_{\T} |E_R|^2 g = O(X K)$ unconditionally; the same prime-power bound shows that a positive main-order lower bound on $R(X)$ forces literal prime pairs $p, q \in I$ with $q - p \in D_k(X)$. At $\theta = 1/2$, using $s_{\mathrm{full}} > 2.5567$ from~\cite{PT15} and $\log 2 < 0.69315$, we have $2 s_{\mathrm{full}} - 2\log 2 > 3.725$ and $(2s_{\mathrm{full}} - 2\log 2)/s_{\mathrm{full}} > 1.457$ (\texttt{same\_\allowbreak block\_\allowbreak sieve\_\allowbreak threshold\_\allowbreak cert}).
+
+\emph{Part \textup{(d)}.}
+\emph{(1) Unconditional $L^4$ and H\"older norm obstructions:} Take any prime $2R < p \le 4R$. Because $p > R$, every $d \le R$ is coprime to $p$, so $p\,\#\{n \in I : p d \mid n\} - \#\{n \in I : d \mid n\} = O(p)$, giving $p\sum_{n \in I,\, p \mid n} \Lambda_R(n) - \sum_{n \in I} \Lambda_R(n) = O(p R)$ since $\sum_{d \le R} \log(R/d) = O(R)$. For $\Lambda$, multiples of $p$ contribute only prime powers $O(\log X)$, so PNT yields $p\sum_{n \in I,\, p \mid n}\Lambda(n) - \sum_{n \in I}\Lambda(n) = -X + o(X)$. Since $p R = O(R^2) = o(X)$, additive orthogonality gives $\sum_{a = 1}^{p - 1} E_R(a/p) = -X + o(X)$, whence H\"older yields $\sum_{a = 1}^{p - 1} |E_R(a/p)|^4 \gg X^4 / p^3$. The reduced fractions $a/p$ ($2R < p \le 4R$) are $\gg R^{-2}$-separated; applying the Montgomery--Vaughan additive large sieve~\cite{MV73} to the polynomial $E_R(\alpha)^2$ (supported on length $\le 2X$) yields
+\[
+  (X + R^2)\int_{\T} |E_R(\alpha)|^4\,d\alpha
+  \;\gg\; \sum_{2R < p \le 4R}\sum_{a = 1}^{p - 1} |E_R(a/p)|^4
+  \;\gg\; \frac{X^4}{R^2 \log R},
+\]
+proving~\eqref{eq:L4-lb}. For $R = X^{1/2 - \varepsilon}$ this gives $(X\log X)^{-2}\int_{\T}|E_R|^4 \gg_\varepsilon X^{2\varepsilon}(\log X)^{-3} \to \infty$ (and $\gg (\log X)^{2B - 3} \to \infty$ at $R = X^{1/2}(\log X)^{-B}$, $B > 3/2$). On fixed mod-$210$ minor arcs $\mathfrak{m}_{210}$ (excluding $C/X$-neighborhoods of reduced rationals with denominator dividing $210$), the prime $r = 11 \nmid 210$ lies strictly inside $\mathfrak{m}_{210}$ for all large $X$. By the prime number theorem in progressions modulo $11$, $|P(a/11 + \beta)| \gg X$ for $|\beta| \le c/X$ and $1 \le a \le 10$, giving $\|P\|_{L^\infty(\mathfrak{m}_{210})}^2 \gg X^2$ (for $q = 1$) and $\|P\|_{L^{2q'}(\mathfrak{m}_{210})}^2 \gg X^{1 + 1/q}$ (for every fixed $1 < q < \infty$). Meanwhile, $\int_{\T} \operatorname{Re} S_{D_k} = 0$ gives $\|g\|_{L^1} = \frac{1}{2}\|\operatorname{Re} S_{D_k}\|_{L^1}$, while $\|\operatorname{Re} S_{D_k}\|_{L^2}^2 = K/2$ and $\|\operatorname{Re} S_{D_k}\|_{L^4}^4 \ll K^2$~\cite{PaperE} (via the $O(K^2)$ additive energy of $D_k$), so H\"older yields $\|\operatorname{Re} S_{D_k}\|_{L^2}^2 \le \|\operatorname{Re} S_{D_k}\|_{L^1}^{2/3}\|\operatorname{Re} S_{D_k}\|_{L^4}^{4/3}$, i.e.\ $\|g\|_{L^q} \ge \|g\|_{L^1} \gg \sqrt{K} \asymp \log X$. Multiplying gives $\|P\|_{L^{2q'}(\mathfrak{m}_{210})}^2 \|g\|_{L^q}/(XK) \gg X^{1/q}/\log X \to \infty$ for every fixed $q \in [1, \infty)$. At $q = \infty$, the removed major-arc $L^2$ mass is $\int_{\mathfrak{M}_{210}} |P|^2 \ll_C X$, so $\|P\|_{L^2(\mathfrak{m}_{210})}^2 \sim X\log X$, and~\eqref{eq:kernel-max} gives $\|P\|_{L^2(\mathfrak{m}_{210})}^2 \|g\|_{L^\infty}/(XK) \sim \frac{1}{2}\log X \to \infty$.
+
+\emph{(2) Modulo-$3$ spectral obstruction on rough-number graphs:} Let $E_d$ count undirected edges of difference $d \in D_k(X)$ in $G_{D_k}[\mathcal{R}_u]$, $E := \sum_{d \in D_k} E_d$, and $q_X := E^{-1}\sum_{3 \nmid d} E_d$. Let $a$ be the nearest multiple of $2^{-(k+1)}$ to $1/3$, and define the unit-modulus function $F(n) := \chi_3(n) e((a + 1/3)n)$ on $\mathcal{R}_u$ (well-defined since $3 \nmid n$ for $X^{1/u} > 3$). Evaluating the Rayleigh quotient of $\sqrt{\deg(n)} F(n)$ for the normalized adjacency matrix $D^{-1/2} A_{\mathcal{R}_u} D^{-1/2}$ averages $\operatorname{Re}(\overline{F(n)} F(n+d)) = \chi_3(n)\chi_3(n+d)\cos(2\pi(a + 1/3)d)$ over all edges:
+\begin{itemize}[leftmargin=1.8em]
+  \item For $d = 2^f - 2^e$, $a d \equiv -2^e/3 + O(2^{e-k}) \pmod 1$ since $2^f a \in \Z$ for $f \ge k + 1$.
+  \item If $3 \mid d$, then $n + d \equiv n \pmod 3$ so $\chi_3(n)\chi_3(n+d) = +1$, and $(a + 1/3)d \equiv -2^e/3 + O(2^{e-k}) \pmod 1$, giving real part $-\frac{1}{2} + O(2^{e-k})$.
+  \item If $3 \nmid d$, then $3 \nmid n$ and $3 \nmid (n+d)$ force $n$ and $n + d$ into the two distinct nonzero classes modulo $3$ (\texttt{mod3\_coprime\_nondiv\_opposite\_residue}), so $\chi_3(n)\chi_3(n+d) = -1$; simultaneously $d = 2^f - 2^e \equiv 2^e \pmod 3$ cancels $-2^e/3$ in $(a + 1/3)d$, giving real part $-1 + O(2^{e-k})$.
+\end{itemize}
+Averaging over all edges proves~\eqref{eq:mod3-spec} (isolated vertices carry weight $0$ in $\sqrt{\deg(n)}F(n)$). For any fixed $u > \beta_2 \approx 4.266$~\cite{Fra11}, the $2$-dimensional lower sieve (forbidding one extra residue at odd collision primes $p \mid d$ for uniformity) yields $E_d \gg_u X/(\log X)^2$ uniformly on the asymptotically $1/2$-proportion of shifts with $3 \nmid d$, while the $2$-dimensional upper sieve gives $E_{2^f - 2^e} \ll_u X(\log X)^{-2} H(f - e)$ ($H(t) = \prod_{p \mid 2^t - 1}\frac{p-1}{p-2}$). By the Romanoff bound $\sum_{t \le L} H(t) = O(L)$~\cite{PR03}, $E > 0$ and the error sum in~\eqref{eq:mod3-spec} is $O_u(1/L)$ while $q_X \gg_u 1$, forcing $\lambda_{\min} \le -\frac{1}{2} - \delta_u$ for all large $X$. (Under the pair singular-series heuristic, $q_X \ge (2R_0)^{-1} - o(1) > 0.257$, forcing the normalized Hoffman degree-volume bound $\frac{-\lambda_{\min}}{1 - \lambda_{\min}} \ge 1257/3257 > 0.3859$; arithmetic checked in \texttt{mod3\_\allowbreak rayleigh\_\allowbreak obstruction\_\allowbreak cert}. Whenever the prime degree-volume fraction matches its heuristic value $(5\omega(5))^{-1} \approx 0.3562$, this already exceeds the prime share at $u = 5$.)
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Certified vertex-disjoint triangle-and-edge clique covers on $G_{D_k}[\mathcal{R}_4]$ ($u = 4$, $C = |\mathcal{R}_4|/|\mathbb{P}| \approx 2.18 > 2$), constructed using roughness alone and compared against $|\mathbb{P} \cap I|$, proving $\alpha(G_{D_k}[\mathcal{R}_4]) \le T + M + S_0 < |\mathbb{P} \cap [X, 2X)|$. All integer columns $V, |\mathbb{P} \cap I|, T, M, S_0, \mathrm{UB}$ are asserted exact by \texttt{verify\_paper\_F.py} (Suite~8, using exact integer roughness $\mathrm{spf}(n)^4 > X$); the decimal columns $\mathrm{UB}/V, |\mathbb{P}|/V$ are rounded ratios, and the $X = 2^{20}$ partition arithmetic is also checked in Lean~4 (\texttt{rough\_\allowbreak u4\_\allowbreak packing\_\allowbreak beats\_\allowbreak primes\_\allowbreak cert}). At $X = 2^{20}, u = 5$, Suite~8 asserts exact edge counts $e_{3 \nmid} = 715{,}302$ and $E = 2{,}249{,}585$ ($q_X \approx 0.31797$) with numerical modulo-$3$ Rayleigh quotient $\approx -0.59439$.}
+\label{tab:rough-pack}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$X$ & $V = |\mathcal{R}_4|$ & $|\mathbb{P} \cap I|$ & $T$ (tri.) & $M$ (edges) & $S_0$ (sing.) & $\mathrm{UB} = T+M+S_0$ & $\mathrm{UB}/V$ & $|\mathbb{P}|/V$ \\
+\midrule
+$2^{16}$ & $12{,}573$ & $5{,}709$ & $3{,}195$ & $1{,}211$ & $566$ & $4{,}972$ & $0.3955$ & $0.4541$ \\
+$2^{18}$ & $44{,}837$ & $20{,}390$ & $11{,}283$ & $4{,}486$ & $2{,}016$ & $17{,}785$ & $0.3967$ & $0.4548$ \\
+$2^{20}$ & $160{,}287$ & $73{,}586$ & $39{,}298$ & $17{,}692$ & $7{,}009$ & $63{,}999$ & $0.3993$ & $0.4591$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
 \section{Lean~4 Formalization, Python Verification, and Disclosure}\label{sec:verification}
 %======================================================================
 
 \subsection*{Two independent machine-verification layers}
-To separate unconditionally machine-checked finite, combinatorial, and arithmetic components from the analytic prime-distribution, Fourier-inversion, and sieve arguments in Sections~2--5, the accompanying repository provides:
+To separate unconditionally machine-checked finite, combinatorial, and arithmetic components from the analytic prime-distribution, Fourier-inversion, and sieve arguments in Sections~2--6, the accompanying repository provides:
 \begin{enumerate}[label=\textup{(\Roman*)}]
-  \item \textbf{Standalone zero-\texttt{sorry} Lean~4 library (\texttt{lean/BinaryFourBlocks}, $32$ theorems, Lean~4.36.0, zero external dependencies):} built with zero warnings and audited by \texttt{lake build} and \texttt{lake env lean AxiomCheck.lean} (zero custom axioms, zero \texttt{native\_decide}), organized into two modules:
+  \item \textbf{Standalone zero-\texttt{sorry} Lean~4 library (\texttt{lean/BinaryFourBlocks}, $44$ theorems, Lean~4.36.0, zero external dependencies):} built with zero warnings and audited by \texttt{lake build} and \texttt{lake env lean AxiomCheck.lean} (zero custom axioms, zero \texttt{native\_decide}), organized into three modules:
   \begin{itemize}[leftmargin=1.8em]
-    \item \texttt{SieveAndMargins.lean} ($12$ theorems): Chen pointwise switching inequality (\texttt{chen\_pointwise\_nonneg}), Baker--Freiberg $5$-block deterministic score and $+1/8$ margin, universal Merikoski subblock score bound $2 L_0 v \le L_0(L_0 + 1) + v(v - 1)$, exact $400$-subblock quadratic lower-bound margin $+\frac{50}{399}$ (\texttt{merikoski\_four\_block\_margin}), rational combination $418646 + 7652 - 27963 = 398335 < 399000$ and $\Omega_3$ rational log step, universal $4$-block and $5$-block Chebyshev union bounds $4(2m + 17) < (m + 17)^2$ and $5(2m + 21) < (m + 21)^2$, discrete BV modulus-budget check ($\delta = d/100$, $1 \le d \le 12$), Polymath8b $\mathrm{GEH}[0.999999972]$ threshold, and the arithmetic step $p < 3q \implies p + 1 \le 3q$ for $\mathrm{EH}$ three-block subdivision.
-    \item \texttt{BinaryGeometry.lean} ($20$ theorems): power-of-$2$ order and sum uniqueness (\texttt{pow2\_sum\_eq\_pow2}), exact midpoint anchors $T, 2T-2, 3T, 4T-2$, admissibility of powers of $2$ at every prime (\texttt{binary\_powers\_admissible\_odd}, \texttt{binary\_powers\_even}), \textbf{universal triangle classification} (\texttt{binary\_triangle\_classification}) and \textbf{no $4$-clique theorem} (\texttt{binary\_no\_four\_clique}), explicit admissible moving triple $\{0, 3\cdot 2^{k-1}, 6\cdot 2^{k-1}\}$, $+43$-enlargement $6$-hit identity, universal $2$-cluster covering lemma (\texttt{four\_block\_two\_cluster\_cover}), and arithmetic pigeonhole components for extremal sharpness ($2m - 1 < 2m$, $3m - 1 < 3m$) and dyadic three-cut counting.
+    \item \texttt{SieveAndMargins.lean} ($12$ theorems): Chen pointwise switching inequality (\texttt{chen\_\allowbreak pointwise\_\allowbreak nonneg}), Baker--Freiberg $5$-block deterministic score and $+1/8$ margin, universal Merikoski subblock score bound $2 L_0 v \le L_0(L_0 + 1) + v(v - 1)$, exact $400$-subblock quadratic lower-bound margin $+\frac{50}{399}$ (\texttt{merikoski\_\allowbreak four\_\allowbreak block\_\allowbreak margin}), rational combination $418646 + 7652 - 27963 = 398335 < 399000$ and $\Omega_3$ rational log step, universal $4$-block and $5$-block Chebyshev union bounds $4(2m + 17) < (m + 17)^2$ and $5(2m + 21) < (m + 21)^2$, discrete BV modulus-budget check ($\delta = d/100$, $1 \le d \le 12$), Polymath8b $\mathrm{GEH}[0.999999972]$ threshold, and the arithmetic step $p < 3q \implies p + 1 \le 3q$ for $\mathrm{EH}$ three-block subdivision.
+    \item \texttt{BinaryGeometry.lean} ($20$ theorems): power-of-$2$ order and sum uniqueness (\texttt{pow2\_\allowbreak sum\_\allowbreak eq\_\allowbreak pow2}), exact midpoint anchors $T, 2T-2, 3T, 4T-2$, admissibility of powers of $2$ at every prime (\texttt{binary\_\allowbreak powers\_\allowbreak admissible\_\allowbreak odd}, \texttt{binary\_\allowbreak powers\_\allowbreak even}), \textbf{universal triangle classification} (\texttt{binary\_\allowbreak triangle\_\allowbreak classification}) and \textbf{no $4$-clique theorem} (\texttt{binary\_\allowbreak no\_\allowbreak four\_\allowbreak clique}), explicit admissible moving triple $\{0, 3\cdot 2^{k-1}, 6\cdot 2^{k-1}\}$, $+43$-enlargement $6$-hit identity, universal $2$-cluster covering lemma (\texttt{four\_\allowbreak block\_\allowbreak two\_\allowbreak cluster\_\allowbreak cover}), and arithmetic pigeonhole components for extremal sharpness ($2m - 1 < 2m$, $3m - 1 < 3m$) and dyadic three-cut counting.
+    \item \texttt{KernelAndRough.lean} ($12$ theorems): exact doubling-map quadratic factorization and quantitative lower bound (\texttt{doubling\_\allowbreak quadratic\_\allowbreak factor}, \texttt{doubling\_\allowbreak lower\_\allowbreak bound\_\allowbreak quantitative}), ambient Hoffman $1/3$ bound, arithmetic check for the mod-$210$ correlated average $s_{210} = \frac{175}{72} > \frac{455}{192}$ (from Python's enumerated count $3{,}840$) and universal divisibility implication $5 \mid (2^f - 2^e) \implies 3 \mid (2^f - 2^e)$ (\texttt{five\_\allowbreak div\_\allowbreak pow2\_\allowbreak diff\_\allowbreak implies\_\allowbreak three\_\allowbreak div}), complex bilinear residual polarization (\texttt{bilinear\_\allowbreak residual\_\allowbreak identity}), pointwise quadratic block majorant (\texttt{quadratic\_\allowbreak block\_\allowbreak majorant\_\allowbreak identity}), same-block threshold $> 1.457$, universal clique-cover identity $2(T+M+S_0)+T = V+S_0$, arithmetic check on the Python-certified $X = 2^{20}, u = 4$ rough packing totals $63{,}999 < 73{,}586$, universal mod-$3$ opposite-residue lemma, and the rational bound $1257/3257 > 0.3859 > 0.3563$.
   \end{itemize}
-  \item \textbf{Standalone Python~3 verification suite (\texttt{verify\_paper\_F.py}, standard library only):} $6$ independent suites verifying (1)~exact $10{,}000$-panel directed-integer rational $\operatorname{atanh}$-enclosed quadrature (zero floating-point arithmetic) certifying $\Omega_1 < 4.186458 < 4.18646$, $\Omega_2 > 0.279633 > 0.27963$, $\Omega_3 < 0.076512 < 0.07652 \implies \Omega_1 - \Omega_2 + \Omega_3 < 3.983336 < 3.98335 < 3.99$, (2)~exact rational margins $+50/399$ and $+1/8$, GEH threshold, and Chebyshev bounds, (3)~exhaustive triangle classification ($k = 2 \dots 7$), binary anchors, and $+43$ enlargement ($u = 637{,}560$), (4)~exhaustive verification of all $4$-block choices on the sharp $2m$ extremal graph for $m = 1, 2$ and failed-cut counts for $m = 1, 2, 3$, (5)~exact assertion of every row of Table~\ref{tab:lab} at $X = 2^{16}, 2^{18}, 2^{20}$, and (6)~concrete reduced-residue $4$-block admissibility verification ($m = 2, Q = 210, H = 92$).
+  \item \textbf{Standalone Python~3 verification suite (\texttt{verify\_paper\_F.py}, standard library only):} $8$ independent suites verifying (1)~exact $10{,}000$-panel directed-integer rational $\operatorname{atanh}$-enclosed quadrature (zero floating-point arithmetic) certifying $\Omega_1 < 4.186458 < 4.18646$, $\Omega_2 > 0.279633 > 0.27963$, $\Omega_3 < 0.076512 < 0.07652 \implies \Omega_1 - \Omega_2 + \Omega_3 < 3.983336 < 3.98335 < 3.99$, (2)~exact rational margins $+50/399$ and $+1/8$, GEH threshold, and Chebyshev bounds, (3)~exhaustive triangle classification ($k = 2 \dots 7$), binary anchors, and $+43$ enlargement ($u = 637{,}560$), (4)~exhaustive verification of all $4$-block choices on the sharp $2m$ extremal graph for $m = 1, 2$ and failed-cut counts for $m = 1, 2, 3$, (5)~exact assertion of every row of Table~\ref{tab:lab} at $X = 2^{16}, 2^{18}, 2^{20}$, (6)~concrete reduced-residue $4$-block admissibility verification ($m = 2, Q = 210, H = 92$), (7)~exact residue-pair enumeration for $s_{210} = 175/72 > 455/192$, exact rational verification of the Platt--Trudgian enclosure $s_{\mathrm{full}} > 2.5567$ (same-block threshold $> 1.457$), and numerical checks of the truncated Romanoff average and doubling-map kernel at $(3\cdot 2^k)^{-1}$, and (8)~explicit construction and verification of vertex-disjoint triangle-and-edge packings asserting every integer entry of Table~\ref{tab:rough-pack} at $X = 2^{16}, 2^{18}, 2^{20}$ (exact integer roughness $\mathrm{spf}(n)^4 > X$) plus the exact $u = 5$ edge counts $715{,}302 / 2{,}249{,}585$ and numerical modulo-$3$ Rayleigh quotient $\approx -0.59439$.
 \end{enumerate}
 
 \subsection*{AI-assistance and authorship disclosure}
-This manuscript is shared openly as an AI-assisted mathematical research draft. The research direction, problem formulation, iterative steering, and verification pipeline were orchestrated by the repository maintainer (\texttt{l-tinuviel}, outside professional academic mathematics), while the analytic non-smooth sieve derivation, adversarial referee auditing, LaTeX typesetting, and Lean~4 / Python verification code were generated using large-language-model agents. Every theorem in \texttt{lean/BinaryFourBlocks} is unconditionally machine-verified by the Lean~4 kernel with zero \texttt{sorry} and zero custom axioms, and all directed-integer rational quadrature and combinatorial checks in \texttt{verify\_paper\_F.py} pass independently; however, these scripts verify the finite algebraic, combinatorial, and quadrature components only, and do \emph{not} formalize the analytic Bombieri--Vinogradov, convolution Bombieri--Vinogradov, Fourier-inversion, or linear-sieve arguments in Sections~2--5, nor has the manuscript yet undergone human specialist peer review (automated adversarial referee auditing caught $19$ findings, all addressed prior to release). Independent critique, review, and further formalization by analytic number theorists are warmly welcomed.
+This manuscript is shared openly as an AI-assisted mathematical research draft. The research direction, problem formulation, iterative steering, and verification pipeline were orchestrated by the repository maintainer (\texttt{l-tinuviel}, outside professional academic mathematics), while the analytic non-smooth sieve derivation, full-circle residual and spectral obstruction analyses, adversarial referee auditing, LaTeX typesetting, and Lean~4 / Python verification code were generated using large-language-model agents. Every theorem in \texttt{lean/BinaryFourBlocks} is unconditionally machine-verified by the Lean~4 kernel with zero \texttt{sorry} and zero custom axioms, and all directed-integer rational quadrature, combinatorial, and graph-packing checks in \texttt{verify\_paper\_F.py} pass independently; however, these scripts verify the finite algebraic, combinatorial, and quadrature components only, and do \emph{not} formalize the analytic Bombieri--Vinogradov, convolution Bombieri--Vinogradov, Fourier-inversion, linear-sieve, or large-sieve arguments in Sections~2--6, nor has the manuscript yet undergone human specialist peer review (automated adversarial referee auditing caught $19$ initial findings plus $15$ additional findings on the extended sections, all addressed prior to v1.0). Independent critique, review, and further formalization by analytic number theorists are warmly welcomed.
 
 %======================================================================
 \begin{thebibliography}{99}
@@ -488,6 +642,21 @@ Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{113} (2016), no.~4, 515--539; arXiv:1404.
 P.-Y.~Bienvenu, X.~Shao, and J.~Ter\"av\"ainen,
 \emph{A transference principle for systems of linear equations, and applications to almost twin primes},
 Algebra \& Number Theory \textbf{17} (2023), no.~2, 497--539; arXiv:2106.09001.
+
+\bibitem{Fra11}
+C.~S.~Franze,
+\emph{Sifting limits for the $\Lambda^2\Lambda^-$-sieve},
+J.\ Number Theory \textbf{131} (2011), 1962--1982; arXiv:1012.3809.
+
+\bibitem{GY03}
+D.~A.~Goldston and C.~Y.~Y{\i}ld{\i}r{\i}m,
+\emph{Higher correlations of divisor sums related to primes, I: Triple correlations},
+Integers \textbf{3} (2003), \#A5.
+
+\bibitem{HR74}
+H.~Halberstam and H.-E.~Richert,
+\emph{Sieve Methods},
+London Math.\ Soc.\ Monogr.\ No.~4, Academic Press, London--New York, 1974.
 
 \bibitem{HS73}
 M.~Hausman and H.~N.~Shapiro,
@@ -509,10 +678,30 @@ J.~Merikoski,
 \emph{Limit points of normalized prime gaps},
 J.\ Lond.\ Math.\ Soc.\ (2) \textbf{102} (2020), no.~1, 99--124; arXiv:1811.03008 (v3).
 
+\bibitem{MV73}
+H.~L.~Montgomery and R.~C.~Vaughan,
+\emph{The large sieve},
+Mathematika \textbf{20} (1973), 119--134.
+
+\bibitem{MV74}
+H.~L.~Montgomery and R.~C.~Vaughan,
+\emph{Hilbert's inequality},
+J.\ Lond.\ Math.\ Soc.\ (2) \textbf{8} (1974), 73--82.
+
 \bibitem{Pol14}
 D.~H.~J.~Polymath,
 \emph{Variants of the Selberg sieve, and bounded intervals containing many primes},
 Res.\ Math.\ Sci.\ \textbf{1} (2014), Art.~12, 80~pp.; arXiv:1407.4897.
+
+\bibitem{PR03}
+J.~Pintz and I.~Z.~Ruzsa,
+\emph{On Linnik's approximation to Goldbach's problem, I},
+Acta Arith.\ \textbf{109} (2003), 169--194.
+
+\bibitem{PT15}
+D.~J.~Platt and T.~S.~Trudgian,
+\emph{Linnik's approximation to Goldbach's conjecture, and other problems},
+J.\ Number Theory \textbf{153} (2015), 54--62; arXiv:1404.5669.
 
 \bibitem{PaperE}
 l-tinuviel,
