@@ -1,0 +1,37 @@
+import BinaryFourBlocks
+
+-- SieveAndMargins.lean (12 theorems)
+#print axioms BinaryFourBlocks.chen_pointwise_nonneg
+#print axioms BinaryFourBlocks.baker_freiberg_five_block_score
+#print axioms BinaryFourBlocks.baker_freiberg_five_block_margin
+#print axioms BinaryFourBlocks.merikoski_subblock_score_bound
+#print axioms BinaryFourBlocks.merikoski_four_block_margin
+#print axioms BinaryFourBlocks.merikoski_omega_total_lt_399
+#print axioms BinaryFourBlocks.merikoski_omega3_log_bound
+#print axioms BinaryFourBlocks.four_block_chebyshev_union
+#print axioms BinaryFourBlocks.five_block_chebyshev_union
+#print axioms BinaryFourBlocks.four_block_bv_modulus_budget
+#print axioms BinaryFourBlocks.polymath_geh_threshold_cert
+#print axioms BinaryFourBlocks.eh_three_block_subdivision
+
+-- BinaryGeometry.lean (20 theorems)
+#print axioms BinaryFourBlocks.pow2_lt_pow2
+#print axioms BinaryFourBlocks.pow2_le_pow2
+#print axioms BinaryFourBlocks.pow2_inj
+#print axioms BinaryFourBlocks.pow2_sum_eq_pow2
+#print axioms BinaryFourBlocks.binary_anchor_1T
+#print axioms BinaryFourBlocks.binary_anchor_2T
+#print axioms BinaryFourBlocks.binary_anchor_3T
+#print axioms BinaryFourBlocks.binary_anchor_4T
+#print axioms BinaryFourBlocks.binary_powers_admissible_odd
+#print axioms BinaryFourBlocks.binary_powers_even
+#print axioms BinaryFourBlocks.binary_triangle_classification
+#print axioms BinaryFourBlocks.inD_triangle_eq
+#print axioms BinaryFourBlocks.binary_no_four_clique
+#print axioms BinaryFourBlocks.explicit_admissible_triple_in_D
+#print axioms BinaryFourBlocks.plus43_six_hits_in_D
+#print axioms BinaryFourBlocks.four_block_two_cluster_cover
+#print axioms BinaryFourBlocks.four_block_2m_sharpness_pigeonhole
+#print axioms BinaryFourBlocks.four_block_3m_minus_1_sharpness
+#print axioms BinaryFourBlocks.five_block_3m_sharpness_pigeonhole
+#print axioms BinaryFourBlocks.dyadic_three_cut_pigeonhole

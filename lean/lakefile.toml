@@ -1,0 +1,6 @@
+name = "BinaryFourBlocks"
+version = "1.0.0"
+defaultTargets = ["BinaryFourBlocks"]
+
+[[lean_lib]]
+name = "BinaryFourBlocks"
