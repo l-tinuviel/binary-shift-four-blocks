@@ -1,6 +1,7 @@
 # Non-Smooth Four-Block Prime Clusters, Sharp Binary Cut Packing, Bounded-Error Midpoint Prime Pairs, Triangle-Sieve Reductions, and Full-Circle Residual Obstructions for $D = \{2^f - 2^e\}$
 
 [![Verify Lean 4 & Python Certificates](https://github.com/l-tinuviel/binary-shift-four-blocks/actions/workflows/verify.yml/badge.svg)](https://github.com/l-tinuviel/binary-shift-four-blocks/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24867179.svg)](https://doi.org/10.5281/zenodo.24867179)
 
 > **Transparency & AI-Assistance Disclosure:** This repository contains an AI-assisted mathematical research draft orchestrated by `l-tinuviel` (outside professional academic mathematics), with analytic sieve derivations, full-circle residual and spectral obstruction analyses, adversarial referee auditing (34 total findings across two audit passes, all addressed prior to v1.0), LaTeX typesetting, Python verification, and Lean 4 formalization generated using large-language-model agents.
 >
