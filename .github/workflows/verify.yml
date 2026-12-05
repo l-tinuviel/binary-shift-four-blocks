@@ -18,8 +18,13 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run standalone Python verification suite
-        run: python3 verify_paper_F.py
+      - name: Run standalone Python verification suite (resistant to -O)
+        run: python3 -O verify_paper_F.py
+
+      - name: Build and run 128-bit integer spectral certifier (2^16..2^24)
+        run: |
+          gcc -O3 -Wall -Wextra -std=gnu99 certify_dk3_cholesky.c -lm -o certify_dk3_cholesky
+          ./certify_dk3_cholesky
 
       - name: Install elan and Lean 4.36.0
         run: |
@@ -30,15 +35,43 @@ jobs:
         working-directory: lean
         run: lake build
 
-      - name: Verify zero custom axioms and zero native_decide
+      - name: Verify full declaration coverage and strict axiom allowlist
         working-directory: lean
         run: |
           lake env lean AxiomCheck.lean > axioms.txt
           cat axioms.txt
-          if grep -iE 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler' axioms.txt; then
-            echo "ERROR: forbidden axiom detected!"
-            exit 1
-          fi
+          python3 - <<'PY'
+          import glob, re, sys
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          declared = set()
+          for path in sorted(glob.glob("BinaryFourBlocks/*.lean")):
+              with open(path, encoding="utf-8") as f:
+                  for line in f:
+                      m = re.match(r"^theorem\s+([A-Za-z0-9_']+)", line)
+                      if m:
+                          declared.add("BinaryFourBlocks." + m.group(1))
+          queried = set()
+          with open("AxiomCheck.lean", encoding="utf-8") as f:
+              for line in f:
+                  m = re.match(r"^#print axioms\s+([A-Za-z0-9_.']+)", line)
+                  if m:
+                      queried.add(m.group(1))
+          if declared != queried:
+              sys.exit(f"Declaration mismatch: missing={declared - queried}, extra={queried - declared}")
+          lines = [l.strip() for l in open("axioms.txt", encoding="utf-8") if l.strip()]
+          if len(lines) != len(declared):
+              sys.exit(f"Expected {len(declared)} axiom lines, got {len(lines)}")
+          for l in lines:
+              if l.endswith("does not depend on any axioms"):
+                  continue
+              m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", l)
+              if not m:
+                  sys.exit(f"Unrecognized axiom report line: {l}")
+              ax = {x.strip() for x in m.group(1).split(",") if x.strip()}
+              if not ax.issubset(allowed):
+                  sys.exit(f"Disallowed axiom(s) {ax - allowed} in: {l}")
+          print(f"STRICT AXIOM ALLOWLIST PASSED for all {len(declared)} public theorems.")
+          PY
 
       - name: Verify zero sorry/admit/axiom tokens in Lean sources
         run: |

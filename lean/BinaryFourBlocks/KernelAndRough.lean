@@ -246,14 +246,144 @@ theorem dk3_mod5_coset_complete :
     (2 ^ 5 - 2 ^ 3) % 5 = 4 := by
   decide
 
-/-- Exact rational spectral comparison for the `K_4` mod-5 quotient (`λ_min = -1/3 > -1/2`,
-    Hoffman ratio `1/4 < 1/3`) and the empirical `X = 2^20, u = 5` filtered Hoffman ratio
-    `0.5541 / 1.5541 < 0.3566 < 0.3658` (strictly below the prime degree-volume share `0.3659`). -/
-theorem dk3_k4_and_filtered_hoffman_cert :
+/-- Exact rational arithmetic for the mod-5 limiting eigenvalue `3/7 > 0`
+    and the five-scale exact integer Hoffman pass/fail inequalities at
+    `X = 2^16, 2^18, 2^20, 2^22, 2^24` (from the 128-bit integer Cholesky
+    and explicit integer witness certificates in `certify_dk3_cholesky.c` /
+    `verify_paper_F.py`):
+    - `2^16` PASS: `t = 156/256`, `P_deg = 69322/181944` (`H = 156/412 < P_deg`),
+    - `2^18` FAIL: `ray = -237011260816/393875513265`, `P_deg = 281239/751124` (`H > P_deg`),
+    - `2^20` PASS: `t = 147/256`, `P_deg = 1122774/3068566` (`H = 147/403 < P_deg`),
+    - `2^22` PASS: `t = 151/256`, `P_deg = 4581041/12253324` (`H = 151/407 < P_deg`),
+    - `2^24` FAIL: `ray = -16231298972/28488152230`, `P_deg = 19283304/53684884` (`H > P_deg`). -/
+theorem dk3_certified_five_scales_rational_certs :
     (1 : Nat) * 2 < 1 * 3 ∧
-    1 * 3 < 1 * 4 ∧
-    5541 * 10000 < 3566 * 15541 ∧
-    3566 < 3658 := by
+    (3 : Nat) > 0 ∧
+    156 * (181944 - 69322) < 256 * 69322 ∧
+    281239 * 393875513265 < 237011260816 * (751124 - 281239) ∧
+    147 * (3068566 - 1122774) < 256 * 1122774 ∧
+    151 * (12253324 - 4581041) < 256 * 4581041 ∧
+    19283304 * 28488152230 < 16231298972 * (53684884 - 19283304) := by
   decide
+
+/-- Simultaneous translation `(e, f) ↦ (e + 1, f + 1)` preserves the modulo-3
+    filter `e ≡ f (mod 2)` and doubles the shift `2^f - 2^e`, yielding
+    `min_α u^(3)(α) = -1/2 + O(1/L)` via `doubling_lower_bound_quantitative`. -/
+theorem dk3_simultaneous_shift_doubles (e f : Nat) (hpar : e % 2 = f % 2) :
+    (e + 1) % 2 = (f + 1) % 2 ∧
+    2 ^ (f + 1) - 2 ^ (e + 1) = 2 * (2 ^ f - 2 ^ e) := by
+  constructor
+  · omega
+  · have hf : 2 ^ (f + 1) = 2 * 2 ^ f := by
+      rw [Nat.pow_succ, Nat.mul_comm]
+    have he : 2 ^ (e + 1) = 2 * 2 ^ e := by
+      rw [Nat.pow_succ, Nat.mul_comm]
+    rw [hf, he, ← Nat.mul_sub_left_distrib]
+
+/-- Universal interior triangle shift in `D_k^(3)`:
+    whenever `1 ≤ e ≤ k - 1`, `k + 1 ≤ f ≤ L - 1`, and `e ≡ f (mod 2)`,
+    the shift `d = 2^f - 2^e` is divisible by `6` (admissible at every prime
+    for the progression `{n, n + d, n + 2d}`) and both `d` and `2*d` lie in `D_k^(3)`. -/
+theorem dk3_filtered_triangle_admissible_shift (e f k L : Nat)
+    (he1 : 1 ≤ e) (hek : e + 1 ≤ k) (hkf : k < f) (hfL : f + 1 ≤ L) (hpar : e % 2 = f % 2) :
+    6 ∣ (2 ^ f - 2 ^ e) ∧
+    2 * (2 ^ f - 2 ^ e) = 2 ^ (f + 1) - 2 ^ (e + 1) ∧
+    (1 ≤ e + 1 ∧ e + 1 ≤ k ∧ k < f + 1 ∧ f + 1 ≤ L ∧ (e + 1) % 2 = (f + 1) % 2) := by
+  have hef : e ≤ f := by omega
+  have h3 : 3 ∣ (2 ^ f - 2 ^ e) := dk3_even_diff_div_by_three e f hef hpar
+  have h2 : 2 ∣ (2 ^ f - 2 ^ e) := by
+    obtain ⟨e', rfl⟩ : ∃ e', e = e' + 1 := ⟨e - 1, by omega⟩
+    obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
+    have hf : 2 ^ (f' + 1) = 2 * 2 ^ f' := by rw [Nat.pow_succ, Nat.mul_comm]
+    have he : 2 ^ (e' + 1) = 2 * 2 ^ e' := by rw [Nat.pow_succ, Nat.mul_comm]
+    rw [hf, he, ← Nat.mul_sub_left_distrib]
+    exact Nat.dvd_mul_right 2 _
+  have h6 : 6 ∣ (2 ^ f - 2 ^ e) := by
+    have hcop : Nat.Coprime 2 3 := by decide
+    exact hcop.mul_dvd_of_dvd_of_dvd h2 h3
+  have hdoub := dk3_simultaneous_shift_doubles e f hpar
+  exact ⟨h6, hdoub.2.symm, ⟨by omega, hek, by omega, hfL, hdoub.1⟩⟩
+
+/-- Every triangle forces a monochromatic edge under any `2`-coloring
+    (including the Liouville / `Ω`-parity coloring). -/
+theorem triangle_monochromatic_edge (c : Nat → Bool) (a b d : Nat) :
+    c a = c b ∨ c b = c d ∨ c a = c d := by
+  cases ha : c a <;> cases hb : c b <;> cases hd : c d <;> simp
+
+/-- Helper: sum of a list of integers. -/
+def listSum : List Int → Int
+  | [] => 0
+  | x :: xs => x + listSum xs
+
+/-- Helper: double sum `∑_{x ∈ xs} ∑_{y ∈ xs} x * y`. -/
+def listDoubleProd (xs : List Int) : Int :=
+  listSum (xs.map (fun x => x * listSum xs))
+
+private theorem listSum_map_mul_const (xs : List Int) (c : Int) :
+    listSum (xs.map (fun x => x * c)) = listSum xs * c := by
+  induction xs with
+  | nil => simp [listSum]
+  | cons x xs ih =>
+    simp only [List.map, listSum]
+    rw [ih, Int.add_mul]
+
+/-- Universal positive-semidefiniteness kernel underlying fixed-modulus wheel
+    difference measures `μ = (ν_0 * ν̃_0 + ν_1 * ν̃_1) / 2`:
+    every rank-1 autocorrelation quadratic form `∑_{r,s} f(r) f(s)` equals
+    `(∑_r f(r))^2 ≥ 0`. -/
+theorem wheel_difference_correlation_psd (xs : List Int) :
+    listDoubleProd xs = listSum xs * listSum xs ∧ 0 ≤ listDoubleProd xs := by
+  have heq : listDoubleProd xs = listSum xs * listSum xs := by
+    unfold listDoubleProd
+    exact listSum_map_mul_const xs (listSum xs)
+  exact ⟨heq, by rw [heq]; exact int_sq_nonneg (listSum xs)⟩
+
+/-- Exact positive-definiteness and `+3/7` minimum normalized eigenvalue of the
+    limiting mod-5 difference-measure matrix `M_5 = (3 I_4 + J_4) / 8` on `(Z/5Z)*`:
+    for every `(x1, x2, x3, x4) ∈ Z^4`,
+    `8 * x^T M_5 x = 3 * ∑ x_i^2 + (∑ x_i)^2 ≥ 3 * ∑ x_i^2`. -/
+theorem wheel_mod5_limiting_psd_quadratic_form (x1 x2 x3 x4 : Int) :
+    4 * (x1 * x1 + x2 * x2 + x3 * x3 + x4 * x4) +
+      2 * (x1 * x2 + x1 * x3 + x1 * x4 + x2 * x3 + x2 * x4 + x3 * x4) =
+      3 * (x1 * x1 + x2 * x2 + x3 * x3 + x4 * x4) +
+      (x1 + x2 + x3 + x4) * (x1 + x2 + x3 + x4) ∧
+    3 * (x1 * x1 + x2 * x2 + x3 * x3 + x4 * x4) ≤
+      4 * (x1 * x1 + x2 * x2 + x3 * x3 + x4 * x4) +
+      2 * (x1 * x2 + x1 * x3 + x1 * x4 + x2 * x3 + x2 * x4 + x3 * x4) := by
+  have hsq :
+      (x1 + x2 + x3 + x4) * (x1 + x2 + x3 + x4) =
+        x1 * x1 + x2 * x2 + x3 * x3 + x4 * x4 +
+        2 * (x1 * x2 + x1 * x3 + x1 * x4 + x2 * x3 + x2 * x4 + x3 * x4) := by
+    have h1 : (x1 + x2 + x3 + x4) * (x1 + x2 + x3 + x4) =
+        x1 * (x1 + x2 + x3 + x4) + x2 * (x1 + x2 + x3 + x4) +
+        x3 * (x1 + x2 + x3 + x4) + x4 * (x1 + x2 + x3 + x4) := by
+      repeat rw [Int.add_mul]
+    rw [h1]
+    repeat rw [Int.mul_add]
+    have c12 : x2 * x1 = x1 * x2 := Int.mul_comm x2 x1
+    have c13 : x3 * x1 = x1 * x3 := Int.mul_comm x3 x1
+    have c14 : x4 * x1 = x1 * x4 := Int.mul_comm x4 x1
+    have c23 : x3 * x2 = x2 * x3 := Int.mul_comm x3 x2
+    have c24 : x4 * x2 = x2 * x4 := Int.mul_comm x4 x2
+    have c34 : x4 * x3 = x3 * x4 := Int.mul_comm x4 x3
+    omega
+  have hnn : 0 ≤ (x1 + x2 + x3 + x4) * (x1 + x2 + x3 + x4) := int_sq_nonneg _
+  constructor
+  · rw [hsq]; omega
+  · rw [hsq] at hnn; omega
+
+/-- Universal Hoffman degree-volume threshold equivalence (for strict pass and
+    strict fail certificates): for `0 < p < q` (`P_deg = p/q`) and `t = a/b > 0`,
+    `a/(a + b) < p/q ↔ a*(q - p) < b*p`, and conversely `a/(a + b) > p/q ↔ b*p < a*(q - p)`. -/
+theorem hoffman_threshold_equiv (p q a b : Nat) (hpq : p < q) :
+    (a * q < p * (a + b) ↔ a * (q - p) < b * p) ∧
+    (p * (a + b) < a * q ↔ b * p < a * (q - p)) := by
+  have hsplit : a * q = a * (q - p) + a * p := by
+    have hq : q = (q - p) + p := by omega
+    conv => lhs; rw [hq, Nat.mul_add]
+  have hpab : p * (a + b) = a * p + b * p := by
+    rw [Nat.mul_add, Nat.mul_comm p a, Nat.mul_comm p b]
+  rw [hsplit, hpab]
+  constructor <;> omega
 
 end BinaryFourBlocks

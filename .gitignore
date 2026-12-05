@@ -9,3 +9,5 @@ __pycache__/
 *.pyc
 lean/.lake/
 lean/lake-manifest.json
+certify_dk3_cholesky
+*.exe
